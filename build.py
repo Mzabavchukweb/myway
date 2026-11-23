@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Składa makietę MyWay: wspólny nagłówek, stopka i bloki + treść każdej podstrony.
+"""Składa makietę Myway: wspólny nagłówek, stopka i bloki + treść każdej podstrony.
 Uruchom: python3 build.py  (pliki .html lądują w katalogu głównym makiety)."""
 import pathlib
 
@@ -12,7 +12,7 @@ EF_LOGIN = 'https://myway-szczecin.cms.efitness.com.pl/Login/SystemLogin'
 FITSSEY = 'https://app.fitssey.com/MywayReformway/backoffice.v4/schedule'
 BOOKSY = 'https://booksy.com/pl-pl/347736_myself-cosmetology_salon-kosmetyczny_18078_szczecin'
 TEL = 'tel:+48513590488'
-MAPA = 'https://www.google.com/maps/search/?api=1&amp;query=MyWay+Fitness+Sarnia+8+Szczecin'
+MAPA = 'https://www.google.com/maps/search/?api=1&amp;query=Myway+Fitness+Sarnia+8+Szczecin'
 
 MENU = [('oferta.html', 'Oferta'), (EF_GRAFIK, 'Grafik'), ('cennik.html', 'Cennik'), ('reformway.html', 'Reformway'),
         ('myself.html', 'Myself'), ('squash.html', 'Squash'), ('o-nas.html', 'O nas'), ('kontakt.html', 'Kontakt')]
@@ -55,7 +55,7 @@ def szkielet(plik, tytul, opis, tresc):
 <a class="pomin" href="#tresc">Przejdź do treści</a>
 
 <header class="naglowek"><div class="wrap">
-  <a class="logo" href="index.html" aria-label="MyWay Fitness, strona główna"><img src="img/logo-biale-400.png" width="400" height="114" alt="MyWay Fitness Squash Social"></a>
+  <a class="logo" href="index.html" aria-label="Myway Fitness, strona główna"><img src="img/logo-biale-400.png" width="400" height="114" alt="Myway Fitness Squash Social"></a>
   <nav class="menu" aria-label="Menu główne">{linki(MENU, plik)}</nav>
   <a class="naglowek__strefa" href="{EF_LOGIN}">Strefa klienta</a>
   <a class="btn btn--ziel" href="{EF_KUP}">Kup karnet {NE}</a>
@@ -63,7 +63,7 @@ def szkielet(plik, tytul, opis, tresc):
 </div></header>
 
 <div class="menu-mob" id="menu-mob" hidden>
-  <div class="menu-mob__gora"><img src="img/logo-biale-400.png" width="400" height="114" alt="MyWay Fitness"><button class="menu-btn" type="button" data-zamknij style="display:inline-flex">Zamknij</button></div>
+  <div class="menu-mob__gora"><img src="img/logo-biale-400.png" width="400" height="114" alt="Myway Fitness"><button class="menu-btn" type="button" data-zamknij style="display:inline-flex">Zamknij</button></div>
   <nav aria-label="Menu">{linki(MENU_MOB, plik)}</nav>
   <a class="btn btn--ziel" href="{EF_KUP}">Kup karnet online {NE}</a>
   <a class="menu-mob__tel" href="{TEL}">Zadzwoń: 513 590 488</a>
@@ -75,14 +75,14 @@ def szkielet(plik, tytul, opis, tresc):
 
 <footer class="stopka">
   <div class="wrap stopka__gora">
-    <img src="img/logo-biale-400.png" width="400" height="114" alt="MyWay Fitness Squash Social" loading="lazy">
+    <img src="img/logo-biale-400.png" width="400" height="114" alt="Myway Fitness Squash Social" loading="lazy">
     <nav aria-label="Stopka"><a href="oferta.html">Oferta</a><a href="{EF_GRAFIK}">Grafik</a><a href="cennik.html">Cennik</a><a href="squash.html">Squash</a><a href="o-nas.html">O nas</a><a href="kontakt.html">Kontakt</a><a href="#">Regulamin</a></nav>
   </div>
   <div class="wrap stopka__srodek">
     <div class="stopka__social"><a href="https://www.youtube.com/channel/UCWiUShpWaqfhhGyXd7vyCig">YouTube</a><a href="https://www.facebook.com/profile.php?id=100063970067813">Facebook</a><a href="https://www.instagram.com/mywayfitness.szczecin/">Instagram</a></div>
     <span>ul. Sarnia 8, 71-777 Szczecin Warszewo</span>
   </div>
-  <div class="stopka__dol"><div class="wrap"><span>MyWay Fitness Squash &amp; Social, Szczecin</span><span>Regulamin, polityka prywatności</span></div></div>
+  <div class="stopka__dol"><div class="wrap"><span>Myway Fitness Squash &amp; Social, Szczecin</span><span>Regulamin, polityka prywatności</span></div></div>
 </footer>
 
 <script src="js/strona.js" defer></script>
@@ -117,7 +117,7 @@ KARNETY = {
     'caly': [
         ('', 'Sport', 'Trenujesz, kiedy chcesz', '239 zł', 'abonament, miesiąc wypowiedzenia',
          ['Siłownia i zajęcia bez limitu', 'Sauna fińska', '1 h z trenerem personalnym co rok', '30 dni zawieszenia w roku'], False),
-        ('Najkorzystniej', 'MyWay 360', '12 miesięcy w cenie 9', '179 zł', 'płacisz raz 2 151 zł za 12 miesięcy',
+        ('Najkorzystniej', 'Myway 360', '12 miesięcy w cenie 9', '179 zł', 'płacisz raz 2 151 zł za 12 miesięcy',
          ['Siłownia i zajęcia bez limitu', 'Sauna fińska', 'Pomiary składu ciała bez limitu', '3 miesiące gratis'], True),
         ('', 'Sailor', 'Często wyjeżdżasz', '299 zł', 'abonament',
          ['Siłownia i zajęcia bez limitu', 'Sauna fińska', 'Wielokrotne zawieszenie karnetu'], False)],
@@ -131,7 +131,7 @@ KARNETY = {
     'ref': [
         ('Reformway', 'Reformer rano', 'Zajęcia 7:00-16:00', '389 zł', '4-5 wejść w miesiącu, grupa 3-5 osób',
          ['Maszyny Balanced Body', 'Siłownia OPEN i sauna fińska', 'Strefa relaksu: herbata i ciasteczka'], False),
-        ('Reformway', 'Reformer po pracy', 'Zajęcia 16:00-21:00', '419 zł', '4-5 wejść w miesiącu, grupa 3-5 osób',
+        ('Reformway', 'Reformer po pracy', 'Zajęcia 17:00-21:00', '419 zł', '4-5 wejść w miesiącu, grupa 3-5 osób',
          ['Maszyny Balanced Body', 'Siłownia OPEN i sauna fińska', 'Strefa relaksu: herbata i ciasteczka'], True)],
 }
 
@@ -326,16 +326,16 @@ OPINIE_MYSELF = [
 
 def oferta():
     karty = [('silownia.html', 'zajecia-hyrox', 734, 1100, 'Siłownia', 'Sprzęt SportsArt Premium i ECO-POWR'),
-             ('zajecia.html', 'zajecia-grupa', 1067, 1600, 'Zajęcia fitness', 'Ponad 60 h zajęć w tygodniu'),
+             ('zajecia.html', 'zajecia-grupa', 1067, 1600, 'Zajęcia fitness', 'Około 70 h zajęć w tygodniu'),
              ('reformway.html', 'reformway-800', 800, 1066, 'Reformway', 'Pilates na reformerach, grupy 3-5 osób'),
              ('myself.html', 'myself-twarz', 1067, 1600, 'Myself Cosmetology', 'Gabinet kosmetologii w klubie'),
-             ('squash.html', 'squash-800', 800, 800, 'Squash', '2 korty i Akademia Squasha'),
+             ('squash.html', 'squash-800', 800, 800, 'Squash', 'Kort i Akademia Squasha'),
              ('treningi-personalne.html', 'personalny', 900, 900, 'Treningi personalne', 'Pierwszy trening wprowadzający gratis')]
     rzad = '<div class="strefy__rzad strefy__rzad--3">' + ''.join(
         f'<a class="strefa" href="{u}"><img src="img/{f}.webp" width="{w}" height="{h}" sizes="(min-width: 1000px) 33vw, (min-width: 560px) 50vw, 100vw" alt="" loading="lazy" decoding="async"><span class="strefa__tresc"><span class="strefa__nazwa">{n}</span><span class="strefa__opis">{o}</span><span class="strefa__wiecej">Zobacz więcej {NE}</span></span></a>'
         for u, f, w, h, n, o in karty) + '</div>'
     return '\n'.join([
-        pod_hero('img/hero-pelny.webp', 2000, 1333, 'Klubowicze MyWay na zajęciach', 'Oferta. <span class="serif">Wszystko pod jednym dachem.</span>',
+        pod_hero('img/hero-pelny.webp', 2000, 1333, 'Klubowicze Myway na zajęciach', 'Oferta. <span class="serif">Wszystko pod jednym dachem.</span>',
                  'Siłownia, zajęcia, pilates na reformerach, squash, treningi personalne i kosmetologia. Klub przy Sarniej 8 na Warszewie.'),
         sekcja(naglowek('Strefa <span class="serif">aktywności.</span>') + rzad),
         sekcja(naglowek('Dla dzieci <span class="serif">i młodzieży.</span>', 'Trenujesz spokojnie, bo dziecko też ma swoje zajęcia.') + kolumny([
@@ -357,10 +357,10 @@ def oferta():
 
 def silownia():
     return '\n'.join([
-        hero_uslugi('img/silownia.webp', 1400, 933, 'Siłownia MyWay', 'Siłownia <span class="serif">SportsArt Premium.</span>',
+        hero_uslugi('img/silownia.webp', 1400, 933, 'Siłownia Myway', 'Siłownia <span class="serif">SportsArt Premium.</span>',
                  'Przestronna sala z widokiem na drzewa, sprzęt klasy premium i instruktorzy, którzy zawsze znajdą czas, żeby pomóc.',
                  [(EF_KUP, 'Kup karnet', 'ziel')]),
-        sekcja(wiersz('img/silownia-ludzie.webp', 1400, 933, 'Trening z hantlami na siłowni MyWay', 'Trzy strefy <span class="serif">w jednej sali.</span>',
+        sekcja(wiersz('img/silownia-ludzie.webp', 1400, 933, 'Trening z hantlami na siłowni Myway', 'Trzy strefy <span class="serif">w jednej sali.</span>',
                       'Ładna, przestronna i świetnie wyposażona sala.',
                       lista=['Strefa wolnych ciężarów i maszyn siłowych', 'Strefa cardio przy dużym oknie z widokiem na drzewa i zieleń',
                              'Strefa treningu funkcjonalnego i cross fitu, także dla kalisteniki i street workoutu'])
@@ -376,13 +376,13 @@ def silownia():
 
 def zajecia():
     return '\n'.join([
-        hero_uslugi('img/hero-zajecia.webp', 1600, 1067, 'Zajęcia grupowe w MyWay', 'Zajęcia <span class="serif">fitness.</span>',
-                 'Ponad 60 godzin zajęć w tygodniu, teraz także w nowej sali. Od Hyroxu po jogę i zdrowy kręgosłup.',
+        hero_uslugi('img/hero-zajecia.webp', 1600, 1067, 'Zajęcia grupowe w Myway', 'Zajęcia <span class="serif">fitness.</span>',
+                 'Około 70 godzin zajęć w tygodniu do wyboru, teraz także w nowej sali. Od Hyroxu po jogę i zdrowy kręgosłup.',
                  [(EF_GRAFIK, 'Grafik i zapisy', 'ziel')]),
-        sekcja(wiersz('img/zajecia-hyrox.webp', 734, 1100, 'Trening funkcjonalny w MyWay', 'Hyrox. <span class="serif">Sprawdź swoje granice.</span>',
+        sekcja(wiersz('img/zajecia-hyrox.webp', 734, 1100, 'Trening funkcjonalny w Myway', 'Hyrox. <span class="serif">Sprawdź swoje granice.</span>',
                       tekst=['Połączenie biegania, siły i treningu funkcjonalnego, które angażuje całe ciało. Pracujesz nad wytrzymałością, mocą i kondycją.',
                              'W grafiku są też treningi siłowe i funkcjonalne, mobility i sporty walki.'])
-               + wiersz('img/zajecia-joga.webp', 734, 1100, 'Zajęcia rozciągające w MyWay', 'Joga, pilates, <span class="serif">stretching.</span>',
+               + wiersz('img/zajecia-joga.webp', 734, 1100, 'Zajęcia rozciągające w Myway', 'Joga, pilates, <span class="serif">stretching.</span>',
                         tekst=['Zajęcia, które łączą ruch, regenerację i dobre samopoczucie. Popracujesz nad mobilnością, siłą i elastycznością, a przy okazji oderwiesz się od codziennego tempa.'], odwr=True)
                + wiersz('img/zajecia-mata.webp', 1000, 1008, 'Zajęcia na matach z trenerem', 'Zdrowy kręgosłup <span class="serif">i zajęcia 50+.</span>',
                         tekst=['Spokojny, bezpieczny ruch dla pleców i stawów. Dla osób 55+ jest karnet Senior: siłownia, poranne zajęcia i sauna za 179 zł miesięcznie.'],
@@ -418,14 +418,15 @@ def myself():
         hero_uslugi('img/myself-gabinet.webp', 1600, 1067, 'Specjalistki Myself Cosmetology', 'Myself <span class="serif">Cosmetology.</span>',
                  'Gabinet kosmetologii w Myway Fitness. Trening to początek, regeneracja i pielęgnacja to kolejny krok.',
                  [(BOOKSY, 'Umów wizytę w Booksy', 'ziel')], 'center 30%'),
-        sekcja(wiersz('img/myself-cialo.webp', 1067, 1600, 'Zabieg na ciało w gabinecie Myself Cosmetology', 'Zabiegi <span class="serif">dla osób aktywnych.</span>',
-                      'Po wysiłku ciało potrzebuje odpoczynku i wsparcia w regeneracji.',
-                      lista=['Regeneracja i odprężenie', 'Nawilżenie i odżywienie skóry', 'Mniej napięcia i zmęczenia', 'Nowość w gabinecie: zabiegi na ciało'],
+        sekcja(wiersz('img/myself-cialo.webp', 1067, 1600, 'Zabieg w gabinecie Myself Cosmetology', 'Nasze <span class="serif">zabiegi.</span>',
+                      'Klubowicze Myway mają 10% zniżki na zabiegi.',
+                      lista=['Stylizacja brwi i rzęs', 'Zabiegi pielęgnacyjne', 'Depilacja', 'Kobido', 'Icoone', 'Face Fitness, nasz autorski masaż twarzy'],
                       akcje=[(BOOKSY, 'Zobacz zabiegi i terminy', 'ziel')])),
+        sekcja(naglowek('Face Fitness. <span class="serif">Nasz autorski masaż.</span>', 'Face Fitness to autorski masaż twarzy, który łączy intensywną pracę z mięśniami, elementy relaksu oraz świadomą pielęgnację skóry.'), 'sekcja--mgla'),
         sekcja(f'<div class="duet"><div class="duet__tekst"><h2>Magda <span class="serif">i Kornelia.</span></h2><p>Nasze specjalistki dbają o komfort klientek na każdym etapie wizyty: indywidualne podejście, dyskrecja i spokojna, przyjazna atmosfera.</p><a class="btn btn--ziel" href="{BOOKSY}">Umów wizytę {NE}</a></div>'
-               + trenerzy([('my-magda', 'Magda', ''), ('my-kornelia', 'Kornelia', '')]) + '</div>', 'sekcja--mgla'),
+               + trenerzy([('my-magda', 'Magda', ''), ('my-kornelia', 'Kornelia', '')]) + '</div>'),
         sekcja(naglowek('Opinie <span class="serif">klientek.</span>') + '<div class="opinie">' + ''.join(
-            f'<figure class="opinia"><blockquote>„{t}”</blockquote><figcaption>{k}</figcaption></figure>' for t, k in OPINIE_MYSELF) + '</div>'),
+            f'<figure class="opinia"><blockquote>„{t}”</blockquote><figcaption>{k}</figcaption></figure>' for t, k in OPINIE_MYSELF) + '</div>', 'sekcja--mgla'),
         gosc('Umów wizytę <span class="serif">w Booksy.</span>', 'Wybierz zabieg i termin online albo zapytaj w recepcji klubu.',
              [(BOOKSY, 'Umów wizytę w Booksy', 'ziel', True), (TEL, 'Zadzwoń: 513 590 488', 'bialy', False)], 'img/myself-gabinet.webp', 1600, 1067),
         MEDICOVER])
@@ -433,11 +434,11 @@ def myself():
 
 def squash():
     return '\n'.join([
-        hero_uslugi('img/squash-kort.webp', 1000, 1000, 'Kort do squasha w MyWay', 'Squash. <span class="serif">To dopiero są emocje.</span>',
-                 'Dwa nowoczesne korty z amortyzowaną podłogą, wentylacją i klimatyzacją.',
+        hero_uslugi('img/squash-kort.webp', 1000, 1000, 'Kort do squasha w Myway', 'Squash. <span class="serif">To dopiero są emocje.</span>',
+                 'Nowoczesny kort z amortyzowaną podłogą, wentylacją i klimatyzacją.',
                  [(TEL, 'Zarezerwuj kort: 513 590 488', 'ziel')]),
         sekcja(naglowek('Ceny <span class="serif">kortów.</span>') + ceny(CENY_SQUASH) + PRZYPIS_SQUASH),
-        sekcja(wiersz('img/squash.webp', 900, 900, 'Kort do squasha w MyWay', 'Dwa korty, <span class="serif">pełny komfort.</span>',
+        sekcja(wiersz('img/squash.webp', 900, 900, 'Kort do squasha w Myway', 'Jeden kort, <span class="serif">pełny komfort.</span>',
                       tekst=['Specjalna podłoga amortyzuje każdy krok i odciąża stawy. Wentylacja dostarcza świeże powietrze przez cały mecz, a klimatyzacja trzyma dobrą temperaturę.',
                              'Kort zarezerwujesz w recepcji albo telefonicznie, rakietę i piłeczki wypożyczysz na miejscu.'],
                       akcje=[(TEL, 'Zarezerwuj kort', 'ziel')])),
@@ -455,10 +456,10 @@ def squash():
 
 def treningi():
     return '\n'.join([
-        hero_uslugi('img/trener.webp', 1000, 1000, 'Trener personalny MyWay z klubowiczką', 'Treningi <span class="serif">personalne.</span>',
+        hero_uslugi('img/trener.webp', 1000, 1000, 'Trener personalny Myway z klubowiczką', 'Treningi <span class="serif">personalne.</span>',
                  'Twoja przemiana jest naszą motywacją. Pierwszy trening wprowadzający z trenerem jest bezpłatny.',
                  [(TEL, 'Umów pierwszy trening', 'ziel'), ('#ceny-pt', 'Ceny treningów', 'bialy')]),
-        sekcja(wiersz('img/personalny.webp', 900, 900, 'Trening personalny w MyWay', 'Plan <span class="serif">tylko dla Ciebie.</span>',
+        sekcja(wiersz('img/personalny.webp', 900, 900, 'Trening personalny w Myway', 'Plan <span class="serif">tylko dla Ciebie.</span>',
                       tekst=['Pracujemy według indywidualnego planu: ćwiczenia dobieramy do Twojego celu, poziomu, sprawności i ewentualnych dolegliwości.',
                              'Trener pokazuje technikę, na bieżąco poprawia błędy, pilnuje bezpieczeństwa i motywuje.'])),
         sekcja(naglowek('Nad czym <span class="serif">możemy pracować?</span>') + kolumny([
@@ -476,8 +477,8 @@ def treningi():
 
 def cennik():
     return '\n'.join([
-        pod_hero('img/silownia-sala.webp', 1361, 907, 'Sala siłowni MyWay', 'Cennik. <span class="serif">Zostań z nami na dłużej.</span>',
-                 'Siłownia, ponad 60 godzin zajęć, sauna i pomiary składu ciała. A dziecko w tym czasie bawi się w klubiku, w cenie Twojego karnetu.',
+        pod_hero('img/silownia-sala.webp', 1361, 907, 'Sala siłowni Myway', 'Cennik. <span class="serif">Zostań z nami na dłużej.</span>',
+                 'Siłownia, około 70 godzin zajęć, sauna i pomiary składu ciała. A dziecko w tym czasie bawi się w klubiku, w cenie Twojego karnetu.',
                  [(EF_KUP, 'Kup karnet online', 'ziel')]),
         karnety(),
         sekcja(naglowek('Treningi personalne <span class="serif">i squash.</span>') + ceny(CENY_PT + CENY_SQUASH) + PRZYPIS_SQUASH
@@ -487,12 +488,12 @@ def cennik():
 
 def o_nas():
     galeria = '<div class="galeria">' + ''.join(
-        f'<img src="img/zespol-{n}.webp" width="667" height="1000" sizes="(min-width: 700px) 30vw, 50vw" alt="Zespół MyWay" loading="lazy" decoding="async">'
+        f'<img src="img/zespol-{n}.webp" width="667" height="1000" sizes="(min-width: 700px) 30vw, 50vw" alt="Zespół Myway" loading="lazy" decoding="async">'
         for n in ['8140', '0764', '0930', '1341', '9596', '9288']) + '</div>'
     return '\n'.join([
-        pod_hero('img/wnetrze.webp', 1200, 798, 'Wnętrze klubu MyWay z dużymi oknami', 'Sportowa <span class="serif">strona życia.</span>',
+        pod_hero('img/wnetrze.webp', 1200, 798, 'Wnętrze klubu Myway z dużymi oknami', 'Sportowa <span class="serif">strona życia.</span>',
                  'Klub na Warszewie, w którym każdy, kto chce żyć aktywnie, może powiedzieć: to jest właśnie to.'),
-        sekcja(wiersz('img/wlasciciele.webp', 700, 700, 'Agnieszka i Michał, właściciele MyWay', 'Kto stoi <span class="serif">za Myway?</span>',
+        sekcja(wiersz('img/wlasciciele.webp', 700, 700, 'Agnieszka i Michał, właściciele Myway', 'Kto stoi <span class="serif">za Myway?</span>',
                       'Agnieszka i Michał, pomysłodawcy i właściciele klubu.',
                       tekst=['„Od kilku lat marzyłam o miejscu, w którym każdy, kto chce prowadzić aktywny tryb życia, mógłby powiedzieć: to jest właśnie to. Sama jestem aktywna i bywałam w wielu klubach, więc wiedziałam, co działa, a czego brakuje.”',
                              '„Na Warszewie brakowało miejsca, w którym można aktywnie spędzić czas z rodziną albo przyjaciółmi, a potem zostać jeszcze chwilę, porozmawiać i odpocząć.”'])),
@@ -515,14 +516,14 @@ def kontakt():
       <div class="pole"><label for="k-tel">Telefon</label><input id="k-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel"></div>
       <div class="pole"><label for="k-mail">E-mail</label><input id="k-mail" name="email" type="email" autocomplete="email" required></div>
       <div class="pole"><label for="k-tresc">Wiadomość</label><textarea id="k-tresc" name="tresc" required></textarea></div>
-      <label class="zgoda"><input type="checkbox" required> Zgadzam się na przetwarzanie moich danych przez MyWay Fitness w celu odpowiedzi na wiadomość.</label>
+      <label class="zgoda"><input type="checkbox" required> Zgadzam się na przetwarzanie moich danych przez Myway Fitness w celu odpowiedzi na wiadomość.</label>
       <button class="btn btn--ziel" type="submit">Wyślij wiadomość {NE}</button>
     </div>
     <div class="dzieki" hidden tabindex="-1"><strong>Dziękujemy!</strong>Odpowiemy najszybciej, jak to możliwe.</div>
   </form>
 </div>'''
     return '\n'.join([
-        pod_hero('img/sarnia-tlo.webp', 2400, 1600, 'Klubowiczki na orbitrekach przy dużych oknach MyWay', 'Kontakt. <span class="serif">Wpadnij na Sarnią 8.</span>',
+        pod_hero('img/sarnia-tlo.webp', 2400, 1600, 'Klubowiczki na orbitrekach przy dużych oknach Myway', 'Kontakt. <span class="serif">Wpadnij na Sarnią 8.</span>',
                  'Przyjdź do nas. Jeśli masz pytania, zadzwoń lub napisz.',
                  [(TEL, 'Zadzwoń: 513 590 488', 'ziel'), (MAPA, 'Wyznacz trasę', 'bialy')]),
         KONTAKT, sekcja(form), MEDICOVER])
@@ -535,17 +536,17 @@ def glowna():
 
 
 STRONY = {
-    'index.html': ('MyWay Fitness Szczecin: siłownia, zajęcia, pilates, squash', 'Kameralny klub fitness na Warszewie: siłownia, zajęcia grupowe, pilates na reformerach, squash i kosmetologia.', glowna),
-    'oferta.html': ('Oferta | MyWay Fitness Szczecin', 'Siłownia, zajęcia fitness, Reformway, Myself Cosmetology, squash i treningi personalne w jednym klubie na Warszewie.', oferta),
-    'silownia.html': ('Siłownia Szczecin Warszewo | MyWay Fitness', 'Siłownia SportsArt Premium z urządzeniami ECO-POWR, strefą cardio przy oknach i pomocą instruktorów.', silownia),
-    'zajecia.html': ('Zajęcia fitness Szczecin | MyWay Fitness', 'Ponad 60 godzin zajęć w tygodniu: Hyrox, joga, pilates, stretching, zdrowy kręgosłup. Zapisy online.', zajecia),
-    'reformway.html': ('Pilates reformer Szczecin | Reformway w MyWay', 'Studio pilatesu na reformerach Balanced Body, grupy 3-5 osób, zapisy online w Fitssey.', reformway),
-    'myself.html': ('Myself Cosmetology | gabinet w MyWay Fitness', 'Gabinet kosmetologii w klubie MyWay: zabiegi regenerujące, pielęgnacja i nowe zabiegi na ciało. Zapisy w Booksy.', myself),
-    'squash.html': ('Squash Szczecin | korty MyWay Fitness', 'Dwa nowoczesne korty do squasha na Warszewie, Akademia Squasha dla kobiet i dzieci, cennik kortów.', squash),
-    'treningi-personalne.html': ('Trener personalny Szczecin | MyWay Fitness', 'Treningi personalne w MyWay: indywidualny plan, pierwszy trening wprowadzający gratis, cennik od 210 zł.', treningi),
-    'cennik.html': ('Cennik karnetów | MyWay Fitness Szczecin', 'Karnety na siłownię i zajęcia od 179 zł miesięcznie, karnety Reformway, treningi personalne i squash.', cennik),
-    'o-nas.html': ('O nas | MyWay Fitness Szczecin', 'Agnieszka i Michał oraz zespół MyWay. Rodzinny klub na Warszewie z siłownią, zajęciami, squashem i strefą relaksu.', o_nas),
-    'kontakt.html': ('Kontakt | MyWay Fitness, ul. Sarnia 8, Szczecin', 'MyWay Fitness, ul. Sarnia 8, 71-777 Szczecin. Tel. 513 590 488, kontakt@mywayfitness.pl. Pon.-pt. 6-23, sob.-nd. 8-18.', kontakt),
+    'index.html': ('Myway Fitness Szczecin: siłownia, zajęcia, pilates, squash', 'Kameralny klub fitness na Warszewie: siłownia, zajęcia grupowe, pilates na reformerach, squash i kosmetologia.', glowna),
+    'oferta.html': ('Oferta | Myway Fitness Szczecin', 'Siłownia, zajęcia fitness, Reformway, Myself Cosmetology, squash i treningi personalne w jednym klubie na Warszewie.', oferta),
+    'silownia.html': ('Siłownia Szczecin Warszewo | Myway Fitness', 'Siłownia SportsArt Premium z urządzeniami ECO-POWR, strefą cardio przy oknach i pomocą instruktorów.', silownia),
+    'zajecia.html': ('Zajęcia fitness Szczecin | Myway Fitness', 'Około 70 godzin zajęć w tygodniu: Hyrox, joga, pilates, stretching, zdrowy kręgosłup. Zapisy online.', zajecia),
+    'reformway.html': ('Pilates reformer Szczecin | Reformway w Myway', 'Studio pilatesu na reformerach Balanced Body, grupy 3-5 osób, zapisy online w Fitssey.', reformway),
+    'myself.html': ('Myself Cosmetology | gabinet w Myway Fitness', 'Myself Cosmetology w klubie Myway: brwi i rzęsy, pielęgnacja, depilacja, Kobido, Icoone i masaż Face Fitness. 10% zniżki dla klubowiczów.', myself),
+    'squash.html': ('Squash Szczecin | kort Myway Fitness', 'Nowoczesny kort do squasha na Warszewie, Akademia Squasha dla kobiet i dzieci, cennik kortów.', squash),
+    'treningi-personalne.html': ('Trener personalny Szczecin | Myway Fitness', 'Treningi personalne w Myway: indywidualny plan, pierwszy trening wprowadzający gratis, cennik od 210 zł.', treningi),
+    'cennik.html': ('Cennik karnetów | Myway Fitness Szczecin', 'Karnety na siłownię i zajęcia od 179 zł miesięcznie, karnety Reformway, treningi personalne i squash.', cennik),
+    'o-nas.html': ('O nas | Myway Fitness Szczecin', 'Agnieszka i Michał oraz zespół Myway. Rodzinny klub na Warszewie z siłownią, zajęciami, squashem i strefą relaksu.', o_nas),
+    'kontakt.html': ('Kontakt | Myway Fitness, ul. Sarnia 8, Szczecin', 'Myway Fitness, ul. Sarnia 8, 71-777 Szczecin. Tel. 513 590 488, kontakt@mywayfitness.pl. Pon.-pt. 6-23, sob.-nd. 8-18.', kontakt),
 }
 
 OF = ('oferta.html', 'Oferta')
