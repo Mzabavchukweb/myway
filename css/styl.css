@@ -231,18 +231,40 @@ ul { list-style: none; padding: 0; }
 }
 @media (hover: hover) { .hero__pauza:hover { background: color-mix(in srgb, var(--bialy) 15%, transparent); } }
 
-/* ── otwarcie podstrony (wzorzec: nagłówek strony klubu): tytuł, lead i przycisk na pełnym tle,
-   pod nimi zdjęcie na całą szerokość; na telefonie pionowy kadr ── */
-.otwarcie { background: var(--noc); }
-.otwarcie__tresc { display: grid; justify-items: start; gap: 20px; padding-block: calc(var(--naglowek-h) + var(--odstep-s)) var(--odstep-s); }
-.otwarcie__tytul { max-width: 13em; font: 300 var(--fs-wielki) / 1.05 var(--szeryf); letter-spacing: -.02em; }
-.otwarcie__lead { max-width: 34em; color: color-mix(in srgb, var(--bialy) 85%, transparent); }
-.otwarcie__kadr { display: block; }
-.otwarcie__zdjecie { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-@media (min-width: 768px) { .otwarcie__zdjecie { aspect-ratio: 16 / 10; max-height: 86vh; max-height: 86svh; } }
-@media (min-width: 1024px) {
-  .otwarcie__tresc { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: 48px; padding-block: calc(var(--naglowek-h) + var(--odstep-m)) var(--odstep-m); }
-  .otwarcie__tytul { grid-row: 1 / span 2; }
+/* ── otwarcie podstrony: jak nagłówek strony głównej. Zdjęcie na cały ekran, przyciemnione u góry (menu) i u dołu (tekst),
+   tytuł szeryfem, lead i przyciski na zdjęciu; na telefonie pionowy kadr ── */
+.otwarcie { position: relative; display: grid; align-items: end; min-height: 86vh; min-height: 86svh; overflow: hidden; isolation: isolate; background: var(--noc-gleboka); }
+.otwarcie__kadr { position: absolute; inset: 0; z-index: -1; display: block; }
+.otwarcie__zdjecie { width: 100%; height: 100%; object-fit: cover; }
+.otwarcie__kadr::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--noc-gleboka) 55%, transparent) 0%,
+    transparent 24%,
+    color-mix(in srgb, var(--noc-gleboka) 15%, transparent) 42%,
+    color-mix(in srgb, var(--noc-gleboka) 88%, transparent) 82%);
+}
+.otwarcie__tresc { display: grid; justify-items: start; gap: 20px; padding-block: calc(var(--naglowek-h) + 64px) clamp(56px, 10vh, 120px); text-shadow: 0 1px 24px var(--cien); }
+.otwarcie__tytul { max-width: 12em; font: 300 clamp(3rem, 12vw, 4.25rem) / .98 var(--szeryf); letter-spacing: -.025em; }
+.otwarcie__lead { max-width: 32em; font-size: var(--fs-tekst); line-height: var(--lh-tekst); color: color-mix(in srgb, var(--bialy) 90%, transparent); }
+.otwarcie .przyciski { margin-top: 8px; }
+@media (max-width: 767px) {
+  .otwarcie .przyciski { flex-direction: column; align-items: stretch; width: 100%; max-width: 320px; }
+  .otwarcie .przycisk { justify-content: center; }
+  /* na telefonie tekst zajmuje dolną połowę zdjęcia: mocniejsze przyciemnienie od połowy w dół */
+  .otwarcie__kadr::after {
+    background: linear-gradient(180deg,
+      color-mix(in srgb, var(--noc-gleboka) 55%, transparent) 0%,
+      transparent 16%,
+      color-mix(in srgb, var(--noc-gleboka) 35%, transparent) 36%,
+      color-mix(in srgb, var(--noc-gleboka) 86%, transparent) 58%,
+      color-mix(in srgb, var(--noc-gleboka) 94%, transparent) 100%);
+  }
+}
+@media (min-width: 768px) {
+  .otwarcie { min-height: 88vh; min-height: 88svh; }
+  .otwarcie__tytul { font-size: clamp(4rem, 7.4vw, 7.5rem); line-height: .95; }
+  .otwarcie__lead { font-size: clamp(1.0625rem, 1.3vw, 1.375rem); }
 }
 
 /* ── sekcje ─────────────────────────────────────────── */
@@ -323,6 +345,7 @@ ul { list-style: none; padding: 0; }
 .trening__tytul { font: 300 var(--fs-wielki) / 1 var(--szeryf); letter-spacing: -.02em; }
 .trening__lead { max-width: 30em; margin-top: 20px; font-size: var(--fs-lead); line-height: 1.35; }
 .trening__tresc .przyciski { margin-top: 32px; }
+.trening__tekst { max-width: 34em; margin-top: 16px; color: color-mix(in srgb, var(--bialy) 88%, transparent); }
 @media (min-width: 1024px) {
   .trening { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; height: 100vh; height: 100svh; min-height: 680px; max-height: 1100px; }
   .trening__kadr { position: static; z-index: auto; grid-column: 2; grid-row: 1; height: 100%; }
@@ -435,7 +458,10 @@ ul { list-style: none; padding: 0; }
 .kolumny__tytul { font: 300 var(--fs-karta) / 1.4 var(--bezszeryf); }
 .kolumny__pozycja p { color: color-mix(in srgb, currentColor 85%, transparent); }
 .kolumny__lead { max-width: 40em; margin-top: 16px; color: color-mix(in srgb, currentColor 85%, transparent); }
-@media (min-width: 768px) { .kolumny__siatka { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 768px) {
+  .kolumny__siatka { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .kolumny__siatka:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 980px; }
+}
 
 /* opinie: cytaty szeryfem na białych kartach */
 .opinie { padding-block: var(--odstep-m); }
