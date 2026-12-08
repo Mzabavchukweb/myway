@@ -170,12 +170,15 @@ ustawStopke();
 grupyStopki.forEach(g => g.addEventListener('toggle', () => { if (tablet.matches && !g.open) g.open = true; }));
 
 // Hero strony głównej: ładujemy i odtwarzamy tylko filmy widoczne w danym układzie (trzy kolumny albo montaż
-// na telefon). Przy „ogranicz ruch” zostają plakaty, a pauza pozwala zatrzymać ruch w każdej chwili.
+// na telefon). Filmy ruszają dopiero po wczytaniu strony, żeby nie zabierać łącza plakatom, fontom i zdjęciom.
+// Przy „ogranicz ruch”, oszczędzaniu danych i łączu 2G/3G zostają plakaty; pauza zatrzymuje ruch w każdej chwili.
 const heroWideo = document.querySelector('[data-hero-wideo]');
 if (heroWideo) {
   const heroPauza = document.querySelector('[data-hero-pauza]');
   const filmy = [...heroWideo.querySelectorAll('video')];
-  let wideoZatrzymane = bezRuchu.matches;
+  const lacze = navigator.connection;
+  const oszczedzajDane = Boolean(lacze && (lacze.saveData || /2g|3g/.test(lacze.effectiveType || '')));
+  let wideoZatrzymane = bezRuchu.matches || oszczedzajDane;
 
   const ustawWideo = () => {
     const widoczne = filmy.filter(f => getComputedStyle(f).display !== 'none');
@@ -197,7 +200,9 @@ if (heroWideo) {
   heroPauza.addEventListener('click', () => ustawPauze(!wideoZatrzymane));
   bezRuchu.addEventListener('change', e => ustawPauze(e.matches));
   matchMedia('(min-width: 768px) and (min-aspect-ratio: 3 / 4)').addEventListener('change', ustawWideo);
-  ustawPauze(wideoZatrzymane);
+  const uruchom = () => ustawPauze(wideoZatrzymane);
+  if (document.readyState === 'complete') uruchom();
+  else addEventListener('load', uruchom, { once: true });
 }
 
 // Formularz kontaktowy w makiecie niczego nie wysyła: po sprawdzeniu pól pokazuje komunikat w regionie aria-live.

@@ -7,9 +7,9 @@
 @font-face { font-family: "Newsreader"; src: url("../fonts/newsreader-300-latin.woff2") format("woff2"); font-weight: 300; font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
 @font-face { font-family: "Newsreader"; src: url("../fonts/newsreader-300-latin-ext.woff2") format("woff2"); font-weight: 300; font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+2C60-2C7F, U+A720-A7FF; }
+  unicode-range: U+0104-0107, U+0118-0119, U+0141-0144, U+015A-015B, U+0179-017C; }
 @font-face { font-family: "Newsreader"; src: url("../fonts/newsreader-300-italic-latin.woff2") format("woff2"); font-weight: 300; font-style: italic; font-display: swap;
-  unicode-range: U+0000-00FF, U+2000-206F; }
+  unicode-range: U+0020, U+0066, U+006F; }
 
 :root {
   /* kolory MyWay (strona, panel eFitness, strategia NONAME) */
@@ -423,7 +423,7 @@ ul { list-style: none; padding: 0; }
 .opowiesc__zdjecie { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; border-radius: var(--promien-karta); }
 /* cytat w opowieści (O klubie: słowa właścicieli) */
 .cytat { max-width: 34em; margin: 0; padding-left: 18px; border-left: 1px solid var(--szalwia); }
-.cytat p { font: 300 italic clamp(1.125rem, 1.5vw, 1.375rem) / 1.45 var(--szeryf); }
+.cytat p { font: 300 clamp(1.125rem, 1.5vw, 1.375rem) / 1.45 var(--szeryf); }
 .stopka__prawa a { color: inherit; }
 @media (min-width: 768px) {
   .opowiesc__siatka { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(32px, 6vw, 112px); }
