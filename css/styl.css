@@ -235,7 +235,7 @@ ul { list-style: none; padding: 0; }
    tytuł szeryfem, lead i przyciski na zdjęciu; na telefonie pionowy kadr ── */
 .otwarcie { position: relative; display: grid; align-items: end; min-height: 86vh; min-height: 86svh; overflow: hidden; isolation: isolate; background: var(--noc-gleboka); }
 .otwarcie__kadr { position: absolute; inset: 0; z-index: -1; display: block; }
-.otwarcie__zdjecie { width: 100%; height: 100%; object-fit: cover; }
+.otwarcie__zdjecie { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .otwarcie__kadr::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg,
@@ -264,6 +264,24 @@ ul { list-style: none; padding: 0; }
 @media (min-width: 768px) {
   .otwarcie { min-height: 88vh; min-height: 88svh; }
   .otwarcie__tytul { font-size: clamp(4rem, 7.4vw, 7.5rem); line-height: .95; }
+}
+/* komputer: tytuł w lewej kolumnie na przyciemnieniu, ludzie na zdjęciu po prawej zostają jasni i nieprzykryci */
+@media (min-width: 1024px) {
+  .otwarcie__tytul { max-width: 8.5em; font-size: clamp(4rem, 5.4vw, 6.5rem); }
+  .otwarcie__lead { max-width: 30em; }
+  .otwarcie__kadr::after {
+    background:
+      linear-gradient(90deg,
+        color-mix(in srgb, var(--noc-gleboka) 82%, transparent) 0%,
+        color-mix(in srgb, var(--noc-gleboka) 62%, transparent) 28%,
+        color-mix(in srgb, var(--noc-gleboka) 18%, transparent) 52%,
+        transparent 68%),
+      linear-gradient(180deg,
+        color-mix(in srgb, var(--noc-gleboka) 50%, transparent) 0%,
+        transparent 18%,
+        transparent 70%,
+        color-mix(in srgb, var(--noc-gleboka) 40%, transparent) 100%);
+  }
   .otwarcie__lead { font-size: clamp(1.0625rem, 1.3vw, 1.375rem); }
 }
 
@@ -346,9 +364,18 @@ ul { list-style: none; padding: 0; }
 .trening__lead { max-width: 30em; margin-top: 20px; font-size: var(--fs-lead); line-height: 1.35; }
 .trening__tresc .przyciski { margin-top: 32px; }
 .trening__tekst { max-width: 34em; margin-top: 16px; color: color-mix(in srgb, var(--bialy) 92%, transparent); }
+/* sekcja zdjęciowa podstron: na telefonie i tablecie tekst, pod nim całe zdjęcie (bez tekstu na zdjęciu) */
+@media (max-width: 1023px) {
+  .trening--stos { display: block; min-height: 0; }
+  .trening--stos .trening__kadr { position: static; z-index: auto; }
+  .trening--stos .trening__kadr::after { content: none; }
+  .trening--stos .trening__zdjecie { aspect-ratio: 4 / 5; height: auto; max-height: 82vh; max-height: 82svh; object-position: 50% 35%; }
+  .trening--stos .trening__tresc { padding-block: var(--odstep-m) var(--odstep-s); text-shadow: none; }
+}
 @media (min-width: 1024px) {
   .trening { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; height: 100vh; height: 100svh; min-height: 680px; max-height: 1100px; }
-  .trening__kadr { position: static; z-index: auto; grid-column: 2; grid-row: 1; height: 100%; }
+  .trening__kadr { position: relative; z-index: auto; grid-column: 2; grid-row: 1; height: 100%; overflow: hidden; }
+  .trening__zdjecie { position: absolute; inset: 0; }
   .trening__kadr::after { content: none; }
   .trening__tresc { grid-column: 1; grid-row: 1; align-content: center; padding-inline: var(--gutter) clamp(32px, 4vw, 72px); text-shadow: none; }
 }
@@ -393,7 +420,7 @@ ul { list-style: none; padding: 0; }
 .opowiesc__siatka { display: grid; align-items: center; gap: var(--odstep-s); }
 .opowiesc__tresc { display: grid; justify-items: start; gap: 20px; }
 .opowiesc__tresc p { max-width: 34em; color: color-mix(in srgb, currentColor 92%, transparent); }
-.opowiesc__zdjecie { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--promien-karta); }
+.opowiesc__zdjecie { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; border-radius: var(--promien-karta); }
 /* cytat w opowieści (O klubie: słowa właścicieli) */
 .cytat { max-width: 34em; margin: 0; padding-left: 18px; border-left: 1px solid var(--szalwia); }
 .cytat p { font: 300 italic clamp(1.125rem, 1.5vw, 1.375rem) / 1.45 var(--szeryf); }
@@ -417,7 +444,7 @@ ul { list-style: none; padding: 0; }
 .strefy { --strefy-przerwa: clamp(32px, 4vw, 72px); padding-block: var(--odstep-m); }
 .strefy__siatka { display: grid; gap: var(--odstep-s); }
 .strefy__lista, .faq__lista { border-top: 1px solid var(--linia-tresci); }
-.strefa__zdjecie { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--promien-karta); margin-bottom: 24px; }
+.strefa__zdjecie { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 20%; border-radius: var(--promien-karta); margin-bottom: 24px; }
 @media (min-width: 1024px) {
   .strefy__siatka { position: relative; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; column-gap: var(--strefy-przerwa); min-height: min(80vh, 46vw); }
   .strefy__tytul, .strefy__lista { grid-column: 1; }
@@ -495,7 +522,7 @@ ul { list-style: none; padding: 0; }
 .baner { padding-block: var(--odstep-m); }
 .baner__ramka { display: grid; overflow: hidden; border-radius: var(--promien-baner); background: var(--zielen-klubu); }
 .baner__kadr { display: block; grid-row: 1; }
-.baner__zdjecie { width: 100%; height: 100%; aspect-ratio: 1.2; object-fit: cover; }
+.baner__zdjecie { width: 100%; height: 100%; aspect-ratio: 1.2; object-fit: cover; object-position: 50% 20%; }
 .baner__tresc { display: grid; justify-items: start; gap: 20px; padding: var(--odstep-m) clamp(24px, 4vw, 64px); }
 .baner__lead { font-size: var(--fs-lead); line-height: 1.35; color: color-mix(in srgb, var(--bialy) 92%, transparent); }
 @media (min-width: 768px) {
