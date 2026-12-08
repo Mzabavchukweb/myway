@@ -1,53 +1,210 @@
-(function () {
-  // podgląd miejsc na grafiki z grafiki/PROMPTY.md: adres z ?sloty
-  if (/[?&]sloty/.test(location.search)) document.documentElement.classList.add('sloty');
+// Strona MyWay (wszystkie strony): nagłówek po przewinięciu, menu (szuflada na telefonie, podmenu na komputerze),
+// karty z opisem, strzałki karuzel, jednorazowe zaproszenie dla nowych osób, wideo na stronie głównej
+// i formularz kontaktowy makiety.
+'use strict';
 
-  // nagłówek: tło po przewinięciu poza zdjęcie
-  var nag = document.querySelector('.naglowek');
-  var tlo = function () { nag.classList.toggle('naglowek--tlo', window.scrollY > 80); };
-  tlo(); window.addEventListener('scroll', tlo, { passive: true });
+const ZAPROSZENIE_PO_MS = 20000;   // panel pojawia się dopiero po chwili oglądania, nie od wejścia
+const ZAPROSZENIE_KLUCZ = 'myway-zaproszenie-zamkniete';
+const komputer = matchMedia('(min-width: 1024px)');
+const bezRuchu = matchMedia('(prefers-reduced-motion: reduce)');
 
-  // menu na telefonie: Esc zamyka, fokus wraca na przycisk
-  var btn = document.querySelector('.naglowek .menu-btn'), mob = document.getElementById('menu-mob');
-  var zamknij = function () { mob.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; btn.focus(); };
-  btn.addEventListener('click', function () { mob.hidden = false; btn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; mob.querySelector('nav a').focus(); });
-  mob.querySelector('[data-zamknij]').addEventListener('click', zamknij);
-  mob.addEventListener('click', function (e) { if (e.target.closest('nav a, .btn')) { mob.hidden = true; btn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; } });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mob.hidden) zamknij(); });
+const naglowek = document.querySelector('[data-naglowek]');
+const nawigacja = document.querySelector('[data-nawigacja]');
+const przelacznikMenu = document.querySelector('[data-menu-przelacz]');
+const zaslona = document.querySelector('[data-zaslona]');
+const zaproszenie = document.querySelector('[data-zaproszenie]');
+const podmenuPrzyciski = [...document.querySelectorAll('[data-podmenu]')];
+const pozaSzuflada = [document.querySelector('main'), document.querySelector('footer'), zaproszenie];
 
-  // zakładki karnetów: klik i strzałki (wzorzec WAI-ARIA)
-  var taby = [].slice.call(document.querySelectorAll('.wybor [role=tab]'));
-  if (taby.length) {
-    var wybierz = function (t) {
-      taby.forEach(function (x) {
-        var on = x === t;
-        x.setAttribute('aria-selected', String(on));
-        x.tabIndex = on ? 0 : -1;
-        document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
-      });
-    };
-    taby.forEach(function (t, i) {
-      t.addEventListener('click', function () { wybierz(t); });
-      t.addEventListener('keydown', function (e) {
-        var k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (!k) return;
-        e.preventDefault();
-        var n = taby[(i + k + taby.length) % taby.length]; wybierz(n); n.focus();
-      });
+// Nagłówek: tło pojawia się, gdy strona zjedzie z samej góry.
+const straznik = document.createElement('div');
+straznik.className = 'straznik';
+straznik.setAttribute('aria-hidden', 'true');
+document.body.prepend(straznik);
+new IntersectionObserver(([wpis]) => naglowek.toggleAttribute('data-przewiniety', !wpis.isIntersecting)).observe(straznik);
+
+const szufladaOtwarta = () => nawigacja.hasAttribute('data-otwarta');
+const otwartePodmenu = () => podmenuPrzyciski.find(b => b.getAttribute('aria-expanded') === 'true');
+
+function zamknijPodmenu(wyjatek) {
+  podmenuPrzyciski.forEach(b => { if (b !== wyjatek) b.setAttribute('aria-expanded', 'false'); });
+}
+
+function ustawZaslone() {
+  const otwarte = szufladaOtwarta() || (komputer.matches && Boolean(otwartePodmenu()));
+  zaslona.hidden = !otwarte;
+  naglowek.toggleAttribute('data-menu-otwarte', otwarte);
+}
+
+function otworzSzuflade() {
+  nawigacja.setAttribute('data-otwarta', '');
+  przelacznikMenu.setAttribute('aria-expanded', 'true');
+  document.documentElement.setAttribute('data-zablokowane', '');
+  pozaSzuflada.forEach(el => { el.inert = true; });
+  ustawZaslone();
+  nawigacja.querySelector('a, button:not([data-menu-zamknij])').focus();
+}
+
+function zamknijSzuflade({ wrocFokus = true } = {}) {
+  if (!szufladaOtwarta()) return;
+  nawigacja.removeAttribute('data-otwarta');
+  przelacznikMenu.setAttribute('aria-expanded', 'false');
+  document.documentElement.removeAttribute('data-zablokowane');
+  pozaSzuflada.forEach(el => { el.inert = false; });
+  zamknijPodmenu();
+  ustawZaslone();
+  if (wrocFokus) przelacznikMenu.focus();
+}
+
+przelacznikMenu.addEventListener('click', otworzSzuflade);
+document.querySelector('[data-menu-zamknij]').addEventListener('click', () => zamknijSzuflade());
+
+podmenuPrzyciski.forEach(b => b.addEventListener('click', () => {
+  const otworz = b.getAttribute('aria-expanded') !== 'true';
+  zamknijPodmenu(b);
+  b.setAttribute('aria-expanded', String(otworz));
+  ustawZaslone();
+}));
+
+zaslona.addEventListener('click', () => {
+  if (szufladaOtwarta()) { zamknijSzuflade(); return; }
+  const otwarty = otwartePodmenu();
+  zamknijPodmenu();
+  ustawZaslone();
+  otwarty?.focus();
+});
+
+// Fokus nie wychodzi z otwartej szuflady (reszta strony ma też atrybut inert).
+nawigacja.addEventListener('keydown', e => {
+  if (e.key !== 'Tab' || !szufladaOtwarta()) return;
+  const ogniwa = [...nawigacja.querySelectorAll('a, button')].filter(el => el.offsetParent);
+  const [pierwszy, ostatni] = [ogniwa[0], ogniwa.at(-1)];
+  if (e.shiftKey && document.activeElement === pierwszy) { e.preventDefault(); ostatni.focus(); }
+  else if (!e.shiftKey && document.activeElement === ostatni) { e.preventDefault(); pierwszy.focus(); }
+});
+
+// Podmenu na komputerze zamyka się po wyjściu fokusem poza nawigację.
+nawigacja.addEventListener('focusout', e => {
+  if (komputer.matches && !nawigacja.contains(e.relatedTarget)) { zamknijPodmenu(); ustawZaslone(); }
+});
+
+// Przy przejściu przez próg 1024 px szuflada nie może przemknąć przez ekran: przejście wyłączone na jedną klatkę.
+komputer.addEventListener('change', () => {
+  nawigacja.setAttribute('data-bez-ruchu', '');
+  zamknijSzuflade({ wrocFokus: false });
+  zamknijPodmenu();
+  ustawZaslone();
+  requestAnimationFrame(() => requestAnimationFrame(() => nawigacja.removeAttribute('data-bez-ruchu')));
+});
+
+// Karty: „+” otwiera i zamyka opis (na komputerze opis pokazuje też najechanie, w CSS).
+document.querySelectorAll('[data-karta-przelacz]').forEach(b => b.addEventListener('click', () => {
+  const karta = b.closest('[data-karta]');
+  const otworz = !karta.hasAttribute('data-otwarta');
+  karta.toggleAttribute('data-otwarta', otworz);
+  b.setAttribute('aria-expanded', String(otworz));
+}));
+
+// Karuzele: strzałki przesuwają o szerokość karty, na końcach są wyłączone.
+document.querySelectorAll('[data-karuzela]').forEach(karuzela => {
+  const tor = karuzela.querySelector('.karuzela__tor');
+  const wstecz = karuzela.querySelector('[data-karuzela-wstecz]');
+  const dalej = karuzela.querySelector('[data-karuzela-dalej]');
+  const krok = () => tor.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(tor).columnGap);
+  const odswiez = () => {
+    wstecz.setAttribute('aria-disabled', String(tor.scrollLeft <= 2));
+    dalej.setAttribute('aria-disabled', String(tor.scrollLeft + tor.clientWidth >= tor.scrollWidth - 2));
+  };
+  const przewin = (przycisk, kierunek) => {
+    if (przycisk.getAttribute('aria-disabled') !== 'true') tor.scrollBy({ left: kierunek * krok(), behavior: bezRuchu.matches ? 'auto' : 'smooth' });
+  };
+  wstecz.addEventListener('click', () => przewin(wstecz, -1));
+  dalej.addEventListener('click', () => przewin(dalej, 1));
+  tor.addEventListener('scroll', odswiez, { passive: true });
+  new ResizeObserver(odswiez).observe(tor);
+});
+
+// Zaproszenie dla nowych osób: raz na wizytę, po czasie, po przewinięciu za zdjęcie główne i nie przy otwartym menu.
+const sesja = {
+  czy: klucz => { try { return sessionStorage.getItem(klucz) === '1'; } catch { return false; } },
+  zapisz: klucz => { try { sessionStorage.setItem(klucz, '1'); } catch { /* tryb prywatny: zaproszenie wróci przy kolejnym wejściu */ } },
+};
+
+function zamknijZaproszenie() {
+  zaproszenie.hidden = true;
+  sesja.zapisz(ZAPROSZENIE_KLUCZ);
+}
+
+function moznaPokazacZaproszenie() {
+  return !sesja.czy(ZAPROSZENIE_KLUCZ) && !szufladaOtwarta() && scrollY > innerHeight;
+}
+
+if (!sesja.czy(ZAPROSZENIE_KLUCZ)) {
+  setTimeout(() => {
+    if (moznaPokazacZaproszenie()) { zaproszenie.hidden = false; return; }
+    addEventListener('scroll', function czekaj() {
+      if (!moznaPokazacZaproszenie()) return;
+      removeEventListener('scroll', czekaj);
+      zaproszenie.hidden = false;
+    }, { passive: true });
+  }, ZAPROSZENIE_PO_MS);
+}
+zaproszenie.querySelector('[data-zaproszenie-zamknij]').addEventListener('click', zamknijZaproszenie);
+
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const otwarty = otwartePodmenu();
+  if (szufladaOtwarta()) zamknijSzuflade();
+  else if (otwarty) { zamknijPodmenu(); ustawZaslone(); otwarty.focus(); }
+  else if (!zaproszenie.hidden) zamknijZaproszenie();
+});
+
+// Stopka: na telefonie grupy linków są zwinięte (harmonijki), od 768 px stoją otwarte w kolumnach.
+// W HTML są otwarte, więc bez JS wszystko jest widoczne.
+const tablet = matchMedia('(min-width: 768px)');
+const grupyStopki = document.querySelectorAll('[data-stopka-grupa]');
+const ustawStopke = () => grupyStopki.forEach(g => { g.open = tablet.matches; });
+tablet.addEventListener('change', ustawStopke);
+ustawStopke();
+// Od 768 px grupa nie może się zwinąć także z klawiatury (Enter, spacja na <summary>).
+grupyStopki.forEach(g => g.addEventListener('toggle', () => { if (tablet.matches && !g.open) g.open = true; }));
+
+// Hero strony głównej: ładujemy i odtwarzamy tylko filmy widoczne w danym układzie (trzy kolumny albo montaż
+// na telefon). Przy „ogranicz ruch” zostają plakaty, a pauza pozwala zatrzymać ruch w każdej chwili.
+const heroWideo = document.querySelector('[data-hero-wideo]');
+if (heroWideo) {
+  const heroPauza = document.querySelector('[data-hero-pauza]');
+  const filmy = [...heroWideo.querySelectorAll('video')];
+  let wideoZatrzymane = bezRuchu.matches;
+
+  const ustawWideo = () => {
+    const widoczne = filmy.filter(f => getComputedStyle(f).display !== 'none');
+    filmy.forEach(f => { if (!widoczne.includes(f) || wideoZatrzymane) f.pause(); });
+    if (wideoZatrzymane) return;
+    widoczne.forEach(f => {
+      if (!f.src) f.src = f.dataset.src;
+      f.play().catch(() => {});   // przeglądarka może zablokować autoodtwarzanie: zostaje plakat
     });
-    wybierz(taby.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0]);
-    document.querySelectorAll('[data-tab]').forEach(function (a) {
-      a.addEventListener('click', function () { wybierz(document.getElementById(a.dataset.tab)); });
-    });
-  }
+  };
 
-  // formularz kontaktowy (makieta: nic nie wysyła, pokazuje podziękowanie)
-  var f = document.getElementById('kontakt-form');
-  if (f) f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var zly = f.querySelector(':invalid');
-    if (zly) { zly.focus(); zly.reportValidity && zly.reportValidity(); return; }
-    f.querySelector('.form-pola').hidden = true;
-    var d = f.querySelector('.dzieki'); d.hidden = false; d.focus();
-  });
-})();
+  const ustawPauze = zatrzymane => {
+    wideoZatrzymane = zatrzymane;
+    heroPauza.setAttribute('aria-pressed', String(zatrzymane));
+    heroPauza.setAttribute('aria-label', zatrzymane ? 'Odtwórz wideo' : 'Zatrzymaj wideo');
+    ustawWideo();
+  };
+
+  heroPauza.addEventListener('click', () => ustawPauze(!wideoZatrzymane));
+  bezRuchu.addEventListener('change', e => ustawPauze(e.matches));
+  matchMedia('(min-width: 768px) and (min-aspect-ratio: 3 / 4)').addEventListener('change', ustawWideo);
+  ustawPauze(wideoZatrzymane);
+}
+
+// Formularz kontaktowy w makiecie niczego nie wysyła: po sprawdzeniu pól pokazuje komunikat w regionie aria-live.
+// Po wdrożeniu atrybut data-makieta znika, a formularz trafia do obsługi na serwerze (action, method="post").
+const formularz = document.querySelector('[data-formularz][data-makieta]');
+formularz?.addEventListener('submit', e => {
+  e.preventDefault();
+  formularz.querySelector('[data-formularz-status]').textContent =
+    'To makieta: wiadomość nie została wysłana. Zadzwoń albo napisz na adres e-mail obok formularza.';
+});
