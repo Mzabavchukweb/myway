@@ -2,6 +2,14 @@
    wartości płynne są liczone z jego wymiarów przy 1440 i 390 px. Kolory, kroje i zdjęcia są MyWay.
    Progi: 768 px (tablet), 1024 px (komputer); media queries nie czytają zmiennych, więc liczby są w progach. */
 
+/* Zastępcze fonty systemowe dopasowane szerokością i wysokością wiersza do Newsreadera i Satoshi (wyliczone z plików fontów):
+   zanim fonty się wczytają, tekst łamie się tak samo, więc po ich wczytaniu nic na stronie nie przeskakuje. */
+@font-face { font-family: "Newsreader zapas"; src: local("Georgia"), local("Noto Serif"), local("NotoSerif"), local("DejaVu Serif");
+  size-adjust: 95.0%; ascent-override: 77.4%; descent-override: 27.9%; line-gap-override: 0.0%; }
+@font-face { font-family: "Satoshi zapas"; src: local("Arial"), local("ArialMT"), local("Roboto"), local("Liberation Sans"); font-weight: 300;
+  size-adjust: 95.5%; ascent-override: 105.8%; descent-override: 25.1%; line-gap-override: 10.5%; }
+@font-face { font-family: "Satoshi zapas"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); font-weight: 700;
+  size-adjust: 97.2%; ascent-override: 103.9%; descent-override: 24.7%; line-gap-override: 10.3%; }
 @font-face { font-family: "Satoshi"; src: url("../fonts/satoshi-300.woff2") format("woff2"); font-weight: 300; font-display: swap; }
 @font-face { font-family: "Satoshi"; src: url("../fonts/satoshi-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "Newsreader"; src: url("../fonts/newsreader-300-latin.woff2") format("woff2"); font-weight: 300; font-display: swap;
@@ -26,8 +34,8 @@
   --szklo: color-mix(in srgb, var(--bialy) 14%, transparent);
 
   /* kroje: szeryf jak GT Sectra Light, bezszeryf jak Circular */
-  --szeryf: "Newsreader", "Iowan Old Style", Georgia, serif;
-  --bezszeryf: "Satoshi", "Inter Tight", system-ui, sans-serif;
+  --szeryf: "Newsreader", "Newsreader zapas", Georgia, serif;
+  --bezszeryf: "Satoshi", "Satoshi zapas", system-ui, sans-serif;
 
   /* skala pisma: wzorzec 1440 px → 390 px */
   --fs-hero: clamp(2.4375rem, 4.62vw, 5.5rem);      /* 66,5 → 39 px */
