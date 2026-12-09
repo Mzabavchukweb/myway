@@ -1,10 +1,17 @@
 // Strona MyWay (wszystkie strony): nagłówek po przewinięciu, menu (szuflada na telefonie, podmenu na komputerze),
-// karty z opisem, strzałki karuzel, jednorazowe zaproszenie dla nowych osób
+// karty z opisem, strzałki karuzel, pasek zajęć, który sam jedzie, pojawianie się bloków przy przewijaniu,
+// jednorazowe zaproszenie dla nowych osób
 // i formularz kontaktowy makiety.
 'use strict';
 
 const ZAPROSZENIE_PO_MS = 20000;   // panel pojawia się dopiero po chwili oglądania, nie od wejścia
 const ZAPROSZENIE_KLUCZ = 'myway-zaproszenie-zamkniete';
+const PASEK_PX_NA_S = 40;          // tempo paska zajęć
+const PASEK_PRZERWA_MS = 3000;     // po dotyku albo strzałce pasek rusza dopiero po chwili
+// bloki, które wsuwają się przy przewijaniu (css: [data-pokaz])
+const POKAZ = '.wstep__tresc, .wprowadzenie, .karuzela, .trening__tresc, .klub__pasek, .klub__panel, .opowiesc__tresc, .opowiesc__zdjecie, '
+  + '.strefy__tytul, .strefy__lista, .faq__siatka > *, .kolumny .tytul, .kolumny__lead, .kolumny__pozycja, .cena, .cenniki > *, .opinia, '
+  + '.formularz__siatka > *, .baner__ramka, .wizyta__kontakt, .wizyta__mapa, .stopka__marka';
 const komputer = matchMedia('(min-width: 1024px)');
 const bezRuchu = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -105,24 +112,100 @@ document.querySelectorAll('[data-karta-przelacz]').forEach(b => b.addEventListen
   b.setAttribute('aria-expanded', String(otworz));
 }));
 
-// Karuzele: strzałki przesuwają o szerokość karty, na końcach są wyłączone.
+// Pasek (wzór: equinox.com): karuzela sama powoli jedzie w lewo, w pętli. Karty są powielone raz (kopie ukryte przed czytnikami
+// i klawiaturą), więc po przejechaniu jednego kompletu pozycja wraca o jego szerokość bez widocznego skoku (pętla zaczyna się
+// za lewym marginesem toru, bo dopiero od tego miejsca widok powtarza się co komplet). Pasek staje pod kursorem,
+// przy fokusie z klawiatury, dotyku, otwartej karcie, poza ekranem i w ukrytej karcie przeglądarki. Zwraca funkcję dla strzałek.
+function uruchomPasek(karuzela, tor) {
+  const ile = tor.children.length;
+  [...tor.children].forEach(karta => {
+    const kopia = karta.cloneNode(true);
+    kopia.setAttribute('aria-hidden', 'true');
+    kopia.inert = true;
+    kopia.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    tor.append(kopia);
+  });
+  tor.setAttribute('data-pasek-ruch', '');
+  let miary = null;   // szerokość jednego kompletu kart z odstępami i początek pętli; liczone od nowa po zmianie rozmiaru
+  new ResizeObserver(() => { miary = null; }).observe(tor);
+  const zmierz = () => miary ??= { okres: tor.children[ile].offsetLeft - tor.children[0].offsetLeft, start: parseFloat(getComputedStyle(tor).paddingLeft) };
+  const wPetli = x => (x >= zmierz().start + zmierz().okres ? x - zmierz().okres : x);
+  const powody = new Set();   // dlaczego pasek stoi
+  let pozycja = 0, poprzednio = 0, klatka = 0, wEkranie = false;
+  const jedz = teraz => {
+    klatka = 0;
+    if (powody.size || !wEkranie || document.hidden) return;
+    if (poprzednio) {
+      pozycja = wPetli(pozycja + PASEK_PX_NA_S * Math.min(teraz - poprzednio, 100) / 1000);
+      tor.scrollLeft = pozycja;
+    }
+    poprzednio = teraz;
+    klatka = requestAnimationFrame(jedz);
+  };
+  const rusz = () => {
+    if (klatka || powody.size || !wEkranie || document.hidden) return;
+    pozycja = wPetli(tor.scrollLeft);   // po ręcznym przewinięciu jedzie dalej z miejsca, w którym stoi
+    tor.scrollLeft = pozycja;
+    poprzednio = 0;
+    klatka = requestAnimationFrame(jedz);
+  };
+  const wstrzymaj = (powod, tak) => { if (tak) powody.add(powod); else { powody.delete(powod); rusz(); } };
+  const przerwa = powod => {
+    wstrzymaj(powod, true);
+    clearTimeout(przerwa[powod]);
+    przerwa[powod] = setTimeout(() => wstrzymaj(powod, false), PASEK_PRZERWA_MS);
+  };
+  tor.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') wstrzymaj('kursor', true); });
+  tor.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') wstrzymaj('kursor', false); });
+  tor.addEventListener('touchstart', () => przerwa('dotyk'), { passive: true });
+  tor.addEventListener('touchend', () => przerwa('dotyk'), { passive: true });
+  karuzela.addEventListener('focusin', () => wstrzymaj('fokus', true));
+  karuzela.addEventListener('focusout', e => { if (!karuzela.contains(e.relatedTarget)) wstrzymaj('fokus', false); });
+  tor.addEventListener('click', () => wstrzymaj('karta', Boolean(tor.querySelector('[data-otwarta]'))));
+  document.addEventListener('visibilitychange', rusz);
+  new IntersectionObserver(([wpis]) => { wEkranie = wpis.isIntersecting; rusz(); }).observe(tor);
+  return przesuniecie => {   // strzałki: w pętli nie ma końców, przed cofnięciem z początku przeskok o komplet kart
+    przerwa('strzalka');
+    if (tor.scrollLeft + przesuniecie < 0) tor.scrollLeft += zmierz().okres;
+    tor.scrollBy({ left: przesuniecie, behavior: 'smooth' });
+  };
+}
+
+// Karuzele: strzałki przesuwają o szerokość karty, na końcach są wyłączone (pasek nie ma końców).
 document.querySelectorAll('[data-karuzela]').forEach(karuzela => {
   const tor = karuzela.querySelector('.karuzela__tor');
   const wstecz = karuzela.querySelector('[data-karuzela-wstecz]');
   const dalej = karuzela.querySelector('[data-karuzela-dalej]');
   const krok = () => tor.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(tor).columnGap);
+  const przesunPasek = karuzela.hasAttribute('data-pasek') && !bezRuchu.matches ? uruchomPasek(karuzela, tor) : null;
   const odswiez = () => {
-    wstecz.setAttribute('aria-disabled', String(tor.scrollLeft <= 2));
-    dalej.setAttribute('aria-disabled', String(tor.scrollLeft + tor.clientWidth >= tor.scrollWidth - 2));
+    wstecz.setAttribute('aria-disabled', String(!przesunPasek && tor.scrollLeft <= 2));
+    dalej.setAttribute('aria-disabled', String(!przesunPasek && tor.scrollLeft + tor.clientWidth >= tor.scrollWidth - 2));
   };
   const przewin = (przycisk, kierunek) => {
-    if (przycisk.getAttribute('aria-disabled') !== 'true') tor.scrollBy({ left: kierunek * krok(), behavior: bezRuchu.matches ? 'auto' : 'smooth' });
+    if (przesunPasek) przesunPasek(kierunek * krok());
+    else if (przycisk.getAttribute('aria-disabled') !== 'true') tor.scrollBy({ left: kierunek * krok(), behavior: bezRuchu.matches ? 'auto' : 'smooth' });
   };
   wstecz.addEventListener('click', () => przewin(wstecz, -1));
   dalej.addEventListener('click', () => przewin(dalej, 1));
   tor.addEventListener('scroll', odswiez, { passive: true });
   new ResizeObserver(odswiez).observe(tor);
 });
+
+// Pojawianie się przy przewijaniu: tylko bloki, które przy wejściu na stronę są poniżej ekranu (to, co widać od razu, nie miga).
+if (!bezRuchu.matches) {
+  const odslon = new IntersectionObserver(wpisy => wpisy.forEach(wpis => {
+    if (!wpis.isIntersecting) return;
+    wpis.target.dataset.pokaz = 'jest';
+    odslon.unobserve(wpis.target);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll(POKAZ).forEach(blok => {
+    if (blok.getBoundingClientRect().top < innerHeight) return;
+    blok.style.setProperty('--kolejnosc', Math.min([...blok.parentElement.children].indexOf(blok), 4));
+    blok.dataset.pokaz = 'czeka';
+    odslon.observe(blok);
+  });
+}
 
 // Zaproszenie dla nowych osób: raz na wizytę, po czasie, po przewinięciu za zdjęcie główne i nie przy otwartym menu.
 const sesja = {
