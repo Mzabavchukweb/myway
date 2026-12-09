@@ -14,15 +14,15 @@
 @font-face { font-family: "Noto Serif Display"; src: url("../fonts/noto-serif-display-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 
 :root {
-  /* paleta MyWay V2 (brandbook NONAME, 9.12.2026): ciepłe neutralne tony, bez limonki i chłodnej zieleni.
-     Proporcje: ok. 65% kremu i jasnych teł, 25% oliwki i ciemnych tonów, 10% akcentów. */
+  /* paleta MyWay V3 (brandbook NONAME Digital V3, 9.12.2026): ciepłe neutralne tony, bez limonki i chłodnej zieleni.
+     Proporcje: ok. 65% kremu i jasnych teł, 25% zieleni i ciemnych tonów, 10% akcentów. */
   --krem: #EEE5DA;            /* główne tło */
   --krem-jasny: #F6F1EA;      /* karty i sekcje na przemian z kremem */
   --taupe: #AEA193;           /* tło pomocnicze */
   --espresso: #211D15;        /* tekst główny */
   --braz: #70604F;            /* tekst pomocniczy (4,8:1 na kremie) */
-  --oliwka: #5E6840;          /* przycisk główny (krem na oliwce 4,8:1) */
-  --oliwka-gleboka: #3D4129;  /* ciemne sekcje, stopka, nagłówek po przewinięciu */
+  --zielen: #203D30;          /* przycisk główny (krem na zieleni 9,5:1) */
+  --zielen-gleboka: #142B21;  /* ciemne sekcje, stopka, nagłówek po przewinięciu */
   --karmel: #937157;          /* akcent zdjęciowy */
   --nude: #CEB4A3;            /* detale */
 
@@ -32,10 +32,10 @@
   --t-tekst-2: var(--braz);
   --t-karta: var(--krem-jasny);
   --t-linia: color-mix(in srgb, var(--espresso) 18%, transparent);
-  --t-cta: var(--oliwka);
+  --t-cta: var(--zielen);
   --t-cta-tekst: var(--krem);
-  --t-cta-hover: var(--oliwka-gleboka);
-  --t-fokus: var(--oliwka-gleboka);
+  --t-cta-hover: var(--zielen-gleboka);
+  --t-fokus: var(--zielen-gleboka);
   --przyciemnienie: color-mix(in srgb, var(--espresso) 100%, transparent);   /* podkład tekstu na zdjęciach */
 
   /* kroje */
@@ -87,12 +87,12 @@
   --z-pomin: 50;
 }
 
-/* motyw ciemny: głęboka oliwka, kremowy tekst i kremowe przyciski (brandbook: „na ciemnym tle kremowe CTA”) */
+/* motyw ciemny: głęboka zieleń, kremowy tekst i kremowe przyciski (brandbook: „na ciemnym tle kremowe CTA”) */
 .motyw-ciemny, .naglowek, .nawigacja, .hero, .otwarcie, .stopka, .baner__ramka, .karta {
-  --t-tlo: var(--oliwka-gleboka);
+  --t-tlo: var(--zielen-gleboka);
   --t-tekst: var(--krem);
-  --t-tekst-2: color-mix(in srgb, var(--krem) 78%, var(--oliwka-gleboka));
-  --t-karta: color-mix(in srgb, var(--oliwka-gleboka) 88%, var(--krem));
+  --t-tekst-2: color-mix(in srgb, var(--krem) 78%, var(--zielen-gleboka));
+  --t-karta: color-mix(in srgb, var(--zielen-gleboka) 88%, var(--krem));
   --t-linia: color-mix(in srgb, var(--krem) 24%, transparent);
   --t-cta: var(--krem);
   --t-cta-tekst: var(--espresso);
@@ -156,7 +156,7 @@ h1 em, h2 em, h3 em, .stopka__claim em { font-family: var(--kursywa); font-style
   border: 1px solid currentColor; border-radius: var(--promien-przycisk); line-height: 1.4; white-space: nowrap;
   transition: background-color var(--ruch), color var(--ruch), border-color var(--ruch);
 }
-/* główny przycisk w kolorze motywu: oliwka z kremowym tekstem na jasnym tle, krem z ciemnym tekstem na ciemnym */
+/* główny przycisk w kolorze motywu: zieleń z kremowym tekstem na jasnym tle, krem z ciemnym tekstem na ciemnym */
 .przycisk--jasny, .przycisk--ciemny { background: var(--t-cta); border-color: var(--t-cta); color: var(--t-cta-tekst); }
 .przycisk--obrys { color: var(--t-tekst); }
 @media (hover: hover) {
@@ -166,7 +166,7 @@ h1 em, h2 em, h3 em, .stopka__claim em { font-family: var(--kursywa); font-style
 
 /* ── nagłówek: przezroczysty nad zdjęciem, pełny po przewinięciu ── */
 .naglowek { position: fixed; inset: 0 0 auto; z-index: var(--z-naglowek); transition: background-color var(--ruch); }
-.naglowek[data-przewiniety], .naglowek[data-menu-otwarte] { background: var(--oliwka-gleboka); }
+.naglowek[data-przewiniety], .naglowek[data-menu-otwarte] { background: var(--zielen-gleboka); }
 .naglowek__pasek {
   display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px;   /* logo dokładnie na środku */
   height: var(--naglowek-h); padding-inline: var(--gutter); border-bottom: 1px solid var(--t-linia);
@@ -189,7 +189,7 @@ h1 em, h2 em, h3 em, .stopka__claim em { font-family: var(--kursywa); font-style
 .nawigacja {
   position: fixed; inset: 0 auto 0 0; width: min(82vw, 360px); padding: 96px 20px 28px;
   display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto;
-  background: var(--oliwka-gleboka);
+  background: var(--zielen-gleboka);
   transform: translateX(-100%); visibility: hidden; transition: transform var(--ruch), visibility 0s linear var(--ruch-czas);
 }
 .nawigacja[data-otwarta] { transform: none; visibility: visible; transition: transform var(--ruch); }
@@ -221,7 +221,7 @@ h1 em, h2 em, h3 em, .stopka__claim em { font-family: var(--kursywa); font-style
   .nawigacja__lista { display: flex; gap: 32px; }
   .nawigacja__link { width: auto; gap: 4px; font-size: var(--fs-maly); font-weight: 400; }
   /* podmenu: pełna szerokość pod paskiem, kolumny rozdzielone liniami */
-  .podmenu { position: absolute; left: 0; right: 0; top: 100%; padding: 0 var(--gutter); background: var(--oliwka-gleboka); border-bottom: 1px solid var(--t-linia); }
+  .podmenu { position: absolute; left: 0; right: 0; top: 100%; padding: 0 var(--gutter); background: var(--zielen-gleboka); border-bottom: 1px solid var(--t-linia); }
   .nawigacja__link[aria-expanded="true"] + .podmenu { display: flex; }
   .podmenu li { width: max(190px, 13.5vw); border-left: 1px solid var(--t-linia); }
   .podmenu li:last-child { border-right: 1px solid var(--t-linia); }
@@ -316,7 +316,7 @@ h1 em, h2 em, h3 em, .stopka__claim em { font-family: var(--kursywa); font-style
 }
 
 /* ── sekcje ─────────────────────────────────────────── */
-/* sekcje: krem (domyślnie), jaśniejszy krem na przemian, głęboka oliwka (.motyw-ciemny) */
+/* sekcje: krem (domyślnie), jaśniejszy krem na przemian, głęboka zieleń (.motyw-ciemny) */
 .sekcja { background: var(--t-tlo); color: var(--t-tekst); }
 .sekcja--krem { background: var(--krem-jasny); }
 .sekcja--karty { padding-bottom: var(--odstep-m); }
@@ -354,7 +354,7 @@ h1 em, h2 em, h3 em, .stopka__claim em { font-family: var(--kursywa); font-style
 
 .karta {
   position: relative; flex: 0 0 var(--karta-szer); scroll-snap-align: start; overflow: hidden;
-  border-radius: var(--promien-karta); background: var(--oliwka-gleboka); isolation: isolate;
+  border-radius: var(--promien-karta); background: var(--zielen-gleboka); isolation: isolate;
 }
 .karta--wysoka { aspect-ratio: 4 / 5; }
 .karta--zajecia { aspect-ratio: 1 / .95; }
@@ -409,11 +409,11 @@ h1 em, h2 em, h3 em, .stopka__claim em { font-family: var(--kursywa); font-style
   .trening--stos .trening__kadr { position: static; z-index: auto; }
   .trening--stos .trening__kadr::after { content: none; }
   .trening--stos .trening__zdjecie { aspect-ratio: 4 / 5; height: auto; max-height: 82vh; max-height: 82svh; object-position: 50% 35%; }
-  .trening--stos { --t-tekst: var(--espresso); --t-tekst-2: var(--braz); --t-cta: var(--oliwka); --t-cta-tekst: var(--krem); --t-cta-hover: var(--oliwka-gleboka); --t-fokus: var(--oliwka-gleboka); background: var(--krem); }
+  .trening--stos { --t-tekst: var(--espresso); --t-tekst-2: var(--braz); --t-cta: var(--zielen); --t-cta-tekst: var(--krem); --t-cta-hover: var(--zielen-gleboka); --t-fokus: var(--zielen-gleboka); background: var(--krem); }
   .trening--stos .trening__tresc { padding-block: var(--odstep-m) var(--odstep-s); }
 }
 @media (min-width: 1024px) {
-  .trening { --t-tekst: var(--espresso); --t-tekst-2: var(--braz); --t-cta: var(--oliwka); --t-cta-tekst: var(--krem); --t-cta-hover: var(--oliwka-gleboka); --t-fokus: var(--oliwka-gleboka);
+  .trening { --t-tekst: var(--espresso); --t-tekst-2: var(--braz); --t-cta: var(--zielen); --t-cta-tekst: var(--krem); --t-cta-hover: var(--zielen-gleboka); --t-fokus: var(--zielen-gleboka);
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; height: 100vh; height: 100svh; min-height: 680px; max-height: 960px; background: var(--krem); }
   .trening__kadr { position: relative; z-index: auto; grid-column: 2; grid-row: 1; height: 100%; overflow: hidden; }
   .trening__zdjecie { position: absolute; inset: 0; }
@@ -462,7 +462,7 @@ h1 em, h2 em, h3 em, .stopka__claim em { font-family: var(--kursywa); font-style
 .opowiesc__tresc p { max-width: 34em; color: var(--t-tekst-2); }
 .opowiesc__zdjecie { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; border-radius: var(--promien-karta); }
 /* cytat w opowieści (O klubie: słowa właścicieli) */
-.cytat { max-width: 34em; margin: 0; padding-left: 18px; border-left: 2px solid var(--oliwka); }
+.cytat { max-width: 34em; margin: 0; padding-left: 18px; border-left: 2px solid var(--zielen); }
 .cytat p { font-size: var(--fs-lead); line-height: 1.45; color: var(--t-tekst); }
 .stopka__prawa a { color: inherit; }
 @media (min-width: 768px) {
@@ -516,7 +516,7 @@ details[open]::details-content { block-size: auto; }
 .cena__warunek, .cena__uwaga { font-size: var(--fs-maly); color: var(--t-tekst-2); }
 .cena__lista { display: grid; gap: 8px; padding-top: 14px; border-top: 1px solid var(--t-linia); font-size: var(--fs-maly); }
 .cena__lista li { position: relative; padding-left: 20px; }
-.cena__lista li::before { content: ""; position: absolute; left: 0; top: .7em; width: 10px; height: 2px; background: var(--oliwka); }
+.cena__lista li::before { content: ""; position: absolute; left: 0; top: .7em; width: 10px; height: 2px; background: var(--zielen); }
 .cena__przycisk { align-self: start; margin-top: auto; }
 
 /* lista cen: nazwa i kwota w wierszu, grupy obok siebie */
@@ -558,9 +558,9 @@ details[open]::details-content { block-size: auto; }
 .pole input, .pole textarea { width: 100%; min-height: var(--cel-dotyku); padding: 8px 0; border: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 65%, transparent); border-radius: 0; background: none; color: inherit; font: inherit; }
 .pole textarea { min-height: 132px; resize: vertical; }
 .zgoda { display: flex; align-items: flex-start; gap: 12px; min-height: var(--cel-dotyku); font-size: var(--fs-maly); }
-.zgoda input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--oliwka); }
+.zgoda input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--zielen); }
 .formularz__wyslij { display: grid; justify-items: start; gap: 16px; }
-.formularz__status:not(:empty) { padding: 16px 20px; border-radius: var(--promien-karta); background: var(--oliwka-gleboka); color: var(--krem); }
+.formularz__status:not(:empty) { padding: 16px 20px; border-radius: var(--promien-karta); background: var(--zielen-gleboka); color: var(--krem); }
 @media (min-width: 768px) {
   .formularz__pola { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pole--szerokie, .zgoda, .formularz__wyslij { grid-column: 1 / -1; }
@@ -569,7 +569,7 @@ details[open]::details-content { block-size: auto; }
 
 /* baner na koniec strony: ramka w głębokiej oliwce, kremowy tekst i przycisk, obok zdjęcie */
 .baner { padding-block: var(--odstep-m); }
-.baner__ramka { display: grid; overflow: hidden; border-radius: var(--promien-baner); background: var(--oliwka-gleboka); }
+.baner__ramka { display: grid; overflow: hidden; border-radius: var(--promien-baner); background: var(--zielen-gleboka); }
 .baner__kadr { display: block; grid-row: 1; }
 .baner__zdjecie { width: 100%; height: 100%; aspect-ratio: 1.2; object-fit: cover; object-position: 50% 20%; }
 .baner__tresc { display: grid; justify-items: start; gap: 20px; padding: var(--odstep-m) clamp(24px, 4vw, 64px); }
@@ -592,12 +592,12 @@ details[open]::details-content { block-size: auto; }
 .wizyta__dane a { display: inline-block; padding-block: var(--odnosnik-pion); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 /* mapa Google z pinezką klubu, w oryginalnych kolorach (czytelne ulice i znacznik) */
 .wizyta__mapa { width: 100%; aspect-ratio: 1.3; border: 0; border-radius: var(--promien-karta); background: var(--taupe); }
-@media (hover: hover) { .wizyta__dane a:hover { color: var(--oliwka); } }
+@media (hover: hover) { .wizyta__dane a:hover { color: var(--zielen); } }
 @media (min-width: 1024px) { .wizyta { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); align-items: start; } }
 
 /* stopka: zapisy online w kolumnach z liniami (jak podmenu), duży podpis marki, mapa podstron
    (na telefonie harmonijki) i pasek prawny */
-.stopka { padding-block: var(--odstep-m) 32px; background: var(--oliwka-gleboka); }
+.stopka { padding-block: var(--odstep-m) 32px; background: var(--zielen-gleboka); }
 .stopka__akcje a, .stopka__grupa a, .stopka__prawne a { text-decoration: none; }
 
 .stopka__akcje { border-top: 1px solid var(--t-linia); padding-top: var(--odstep-s); }
@@ -653,7 +653,7 @@ details[open]::details-content { block-size: auto; }
   animation: wysun var(--ruch) both;
 }
 .zaproszenie[hidden] { display: none; }
-.zaproszenie__lewo { display: flex; align-items: center; padding: 16px 64px 16px 20px; background: var(--oliwka); color: var(--krem); }
+.zaproszenie__lewo { display: flex; align-items: center; padding: 16px 64px 16px 20px; background: var(--zielen); color: var(--krem); }
 .zaproszenie__lewo h2 { font-size: var(--fs-lead); font-weight: 700; line-height: 1.25; }
 .zaproszenie__prawo { display: grid; gap: 12px; padding: 16px 20px 20px; background: var(--krem-jasny); color: var(--espresso); font-size: var(--fs-maly); }
 .zaproszenie__prawo p:not(.przyciski) a { text-decoration: underline; text-underline-offset: 3px; }
