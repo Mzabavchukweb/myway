@@ -170,8 +170,10 @@ ul { list-style: none; padding: 0; }
 .nawigacja__link span { transition: rotate var(--ruch); }
 .nawigacja__link[aria-expanded="true"], .nawigacja [aria-current="page"] { color: var(--limonka); }
 .nawigacja__link[aria-expanded="true"] span { rotate: 45deg; }
-.podmenu { display: none; padding: 0 0 12px 12px; }
-.nawigacja__link[aria-expanded="true"] + .podmenu { display: block; }
+/* podmenu wjeżdża płynnie: display zmienia się na końcu przejścia (allow-discrete), start z @starting-style */
+.podmenu { display: none; padding: 0 0 12px 12px; opacity: 0; translate: 0 -6px; transition: opacity var(--ruch), translate var(--ruch), display var(--ruch-czas) allow-discrete; }
+.nawigacja__link[aria-expanded="true"] + .podmenu { display: block; opacity: 1; translate: none; }
+@starting-style { .nawigacja__link[aria-expanded="true"] + .podmenu { opacity: 0; translate: 0 -6px; } }
 .podmenu a { display: flex; align-items: center; min-height: var(--cel-dotyku); font-size: .8125rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
 .nawigacja__social { display: flex; gap: 20px; }
 .nawigacja__social svg { width: 22px; height: 22px; }
@@ -321,7 +323,10 @@ ul { list-style: none; padding: 0; }
 .karta--wysoka { aspect-ratio: 4 / 5; }
 .karta--zajecia { aspect-ratio: 1 / .95; }
 @media (min-width: 768px) { .karta--wysoka { aspect-ratio: 422 / 578; } }
-.karta__zdjecie { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; transition: filter var(--ruch), transform var(--ruch); }
+.karta__zdjecie { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform var(--ruch); }
+/* rozmycie zdjęcia przy otwartym opisie: osobna warstwa z backdrop-filter animowana tylko przezroczystością,
+   bo przejście samego filter: blur na dużym zdjęciu przerysowuje je w każdej klatce i tnie się na telefonach */
+.karta::before { content: ""; position: absolute; inset: 0; z-index: -1; -webkit-backdrop-filter: blur(14px) brightness(.6); backdrop-filter: blur(14px) brightness(.6); opacity: 0; transition: opacity var(--ruch); }
 .karta::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 50%, color-mix(in srgb, var(--noc-gleboka) 75%, transparent)); }
 .karta__tytul { position: absolute; left: var(--karta-wnetrze); right: calc(var(--karta-wnetrze) + var(--cel-dotyku) + 12px); bottom: var(--karta-wnetrze); font: 300 var(--fs-karta) / 1.5 var(--bezszeryf); letter-spacing: .01em; }
 .karta__ikona {
@@ -336,11 +341,13 @@ ul { list-style: none; padding: 0; }
   transition: opacity var(--ruch), transform var(--ruch), visibility 0s linear var(--ruch-czas);
 }
 .karta--zajecia .karta__wiecej { padding-top: var(--karta-wnetrze); }
-.karta[data-otwarta] .karta__zdjecie { filter: blur(14px) brightness(.6); transform: scale(1.08); }
+.karta[data-otwarta]::before { opacity: 1; }
+.karta[data-otwarta] .karta__zdjecie { transform: scale(1.08); }
 .karta[data-otwarta] .karta__wiecej { opacity: 1; visibility: visible; transform: none; transition: opacity var(--ruch), transform var(--ruch); }
 .karta[data-otwarta] .karta__ikona { rotate: 45deg; }
 @media (hover: hover) {
-  .karta:hover .karta__zdjecie { filter: blur(14px) brightness(.6); transform: scale(1.08); }
+  .karta:hover::before { opacity: 1; }
+  .karta:hover .karta__zdjecie { transform: scale(1.08); }
   .karta:hover .karta__wiecej { opacity: 1; visibility: visible; transform: none; transition: opacity var(--ruch), transform var(--ruch); }
   .karta__ikona:hover { background: var(--bialy); color: var(--noc); }
 }
@@ -433,6 +440,11 @@ ul { list-style: none; padding: 0; }
 .rozwin__pytanie::-webkit-details-marker { display: none; }
 .rozwin__pytanie svg { flex: none; width: 36px; height: 36px; padding: 7px; border: 1px solid currentColor; border-radius: 50%; transition: rotate var(--ruch); }
 .rozwin[open] .rozwin__pytanie svg { rotate: 45deg; }
+/* rozwijane pozycje (pytania, strefy, grupy stopki) otwierają się płynnie tam, gdzie przeglądarka animuje ::details-content;
+   pozostałe otwierają je od razu */
+details { interpolate-size: allow-keywords; }
+details::details-content { block-size: 0; overflow-y: clip; transition: block-size var(--ruch), content-visibility var(--ruch-czas) allow-discrete; }
+details[open]::details-content { block-size: auto; }
 .rozwin__tresc { display: grid; justify-items: start; gap: 12px; max-width: 40em; padding-bottom: 24px; color: color-mix(in srgb, currentColor 92%, transparent); }
 
 /* strefy (wzorzec: „Club Facilities”): na komputerze zdjęcie otwartej pozycji stoi w prawej kolumnie */
@@ -613,4 +625,12 @@ ul { list-style: none; padding: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Przejścia między stronami: przeglądarki z View Transitions płynnie przenikają stronę, nagłówek zostaje na miejscu.
+   Przy „ogranicz ruch” zwykłe przejście bez animacji. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s; animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  .naglowek { view-transition-name: naglowek; }
 }
