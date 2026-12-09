@@ -557,8 +557,8 @@ details[open]::details-content { block-size: auto; }
 .wizyta__dane dt { margin-bottom: 6px; color: var(--szalwia); }
 .wizyta__dane dd { font-size: var(--fs-tekst); overflow-wrap: anywhere; }
 .wizyta__dane a { display: inline-block; padding-block: var(--odnosnik-pion); text-decoration-thickness: 1px; text-underline-offset: 4px; }
-/* mapa OpenStreetMap (bez ciasteczek reklamowych), przyciemniona filtrem do ciemnej palety */
-.wizyta__mapa { width: 100%; aspect-ratio: 1.3; border: 0; border-radius: var(--promien-karta); filter: grayscale(1) invert(.9) contrast(.9); }
+/* mapa Google z pinezką klubu, w oryginalnych kolorach (czytelne ulice i znacznik) */
+.wizyta__mapa { width: 100%; aspect-ratio: 1.3; border: 0; border-radius: var(--promien-karta); background: var(--noc-gleboka); }
 @media (hover: hover) { .wizyta__dane a:hover { color: var(--limonka); } }
 @media (min-width: 1024px) { .wizyta { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); align-items: start; } }
 
