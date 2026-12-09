@@ -85,24 +85,31 @@
 
 <main id="tresc">
   <section class="hero" aria-labelledby="hero-tytul">
-    <picture class="hero__kadr">
-      <source media="(max-width: 767px), (max-aspect-ratio: 3 / 4)" srcset="img/hero-tel-480.webp 480w, img/hero-tel-780.webp 780w, img/hero-tel-1170.webp 1170w" width="480" height="960" sizes="100vw">
-      <img class="hero__zdjecie" src="img/hero-1200.webp" srcset="img/hero-1200.webp 1200w, img/hero-1600.webp 1600w, img/hero-2000.webp 2000w" width="1200" height="750" sizes="100vw" fetchpriority="high" alt="Kobieta wiosłuje hantlą na ławce w ciemnej sali siłowni">
-    </picture>
+    <div class="hero__kadry">
+      <picture class="hero__kadr">
+        <source media="(max-width: 767px), (max-aspect-ratio: 3 / 4)" srcset="img/hero-tel-390.webp 390w, img/hero-tel-780.webp 780w" width="390" height="1054" sizes="50vw">
+        <img class="hero__zdjecie" src="img/hero-720.webp" srcset="img/hero-720.webp 720w, img/hero-1080.webp 1080w, img/hero-1440.webp 1440w" width="720" height="900" sizes="50vw" fetchpriority="high" alt="Kobieta wiosłuje hantlą na ławce w ciemnej sali siłowni">
+      </picture>
+      <picture class="hero__kadr">
+        <source media="(max-width: 767px), (max-aspect-ratio: 3 / 4)" srcset="img/hero-2-tel-390.webp 390w, img/hero-2-tel-780.webp 780w" width="390" height="1054" sizes="50vw">
+        <img class="hero__zdjecie" src="img/hero-2-720.webp" srcset="img/hero-2-720.webp 720w, img/hero-2-1080.webp 1080w, img/hero-2-1440.webp 1440w" width="720" height="900" sizes="50vw" alt="Umięśniony mężczyzna odpoczywa w przysiadzie po treningu">
+      </picture>
+    </div>
     <div class="kontener hero__tresc">
       <h1 class="hero__tytul" id="hero-tytul">MyWay <em>of Life</em></h1>
-      <p class="hero__lead">Siłownia SportsArt Premium, zajęcia grupowe, reformery, squash i&nbsp;sauna. Pierwszy trening z&nbsp;trenerem personalnym jest bezpłatny.</p>
+      <p class="hero__lead">To nie tylko miejsce. To styl życia.</p>
       <p class="przyciski">
-        <a class="przycisk przycisk--jasny" href="tel:+48513590488">Umów bezpłatny trening</a>
-        <a class="przycisk przycisk--obrys" href="https://myway-szczecin.cms.efitness.com.pl/kup-karnet">Kup karnet od 179 zł</a>
+        <a class="przycisk przycisk--jasny" href="https://myway-szczecin.cms.efitness.com.pl/kup-karnet">Kup karnet</a>
+        <a class="przycisk przycisk--obrys" href="tel:+48513590488">Umów bezpłatny trening</a>
       </p>
+      <p class="hero__cena">Karnety od 179 zł. Kupisz je online w&nbsp;eFitness.</p>
     </div>
     <a class="hero__dalej" href="#o-klubie" aria-label="Przewiń do opisu klubu"><svg aria-hidden="true"><use href="#i-dol"/></svg></a>
   </section>
 
   <section class="sekcja wstep" id="o-klubie" aria-labelledby="wstep-tytul">
     <div class="kontener wstep__tresc">
-      <h2 class="lead" id="wstep-tytul">To nie tylko miejsce. To styl życia.</h2>
+      <h2 class="lead" id="wstep-tytul">Ruch, regeneracja i&nbsp;relacje</h2>
       <p class="lead">Siłownia, zajęcia, reformery, squash, kosmetologia i&nbsp;sauna. Wszystko pod jednym dachem na Warszewie.</p>
       <p class="przyciski przyciski--srodek">
         <a class="przycisk przycisk--jasny" href="https://myway-szczecin.cms.efitness.com.pl/kalendarz-zajec">Zobacz grafik</a>

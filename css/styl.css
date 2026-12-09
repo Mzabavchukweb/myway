@@ -231,24 +231,28 @@ h1 em, h2 em, h3 em, .stopka__claim em { font-family: var(--kursywa); font-style
 
 /* ── hero: trzy filmy obok siebie (na telefonie jeden montaż pionowy), tekst w lewym dolnym rogu ── */
 .hero { position: relative; display: grid; align-items: end; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; background: var(--espresso); }
-.hero__kadr { position: absolute; inset: 0; background: var(--espresso); }
-.hero__zdjecie { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+/* dwa kadry obok siebie: na telefonie i pionowym tablecie w górnych 62% ekranu (tekst pod nimi), od poziomego tabletu na całej wysokości */
+.hero__kadry { position: absolute; inset: 0 0 38%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--espresso); }
+.hero__kadr { display: block; min-height: 0; overflow: hidden; }
+.hero__zdjecie { width: 100%; height: 100%; object-fit: cover; }
+/* telefon: przyciemnienie pod menu u góry, zdjęcia przechodzą w tło espresso tam, gdzie zaczyna się tekst */
 .hero::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg,
     color-mix(in srgb, var(--espresso) 50%, transparent) 0%,
-    transparent 25%,
-    color-mix(in srgb, var(--espresso) 20%, transparent) 45%,
-    color-mix(in srgb, var(--espresso) 85%, transparent) 78%,
-    var(--espresso) 100%);
+    transparent 18%,
+    transparent 40%,
+    var(--espresso) 62%);
 }
 .hero__tresc { position: relative; z-index: 1; padding-bottom: calc(var(--cel-dotyku) + 48px); }
 .hero__tytul { font-size: var(--fs-hero); font-weight: 700; line-height: 1.02; letter-spacing: -.02em; }
-.hero__lead { max-width: 32em; margin-block: 16px 28px; font-size: var(--fs-tekst); line-height: var(--lh-tekst); }
+.hero__lead { max-width: 26em; margin-block: 16px 28px; font-size: var(--fs-lead); line-height: 1.35; }
+.hero__cena { margin-top: 16px; font-size: var(--fs-maly); color: var(--t-tekst-2); }
 .hero__dalej { position: absolute; z-index: 1; left: 50%; bottom: 28px; translate: -50% 0; display: grid; place-items: center; width: 64px; height: var(--cel-dotyku); }
 .hero__dalej svg { width: 36px; height: 18px; }
 /* od tabletu poziomego: zdjęcie poziome, przyciemnienie od lewej pod tytułem, większy tytuł */
 @media (min-width: 768px) and (min-aspect-ratio: 3 / 4) {
+  .hero__kadry { inset: 0; gap: 0; }
   .hero::after {
     background:
       linear-gradient(90deg, color-mix(in srgb, var(--espresso) 80%, transparent) 0%, color-mix(in srgb, var(--espresso) 40%, transparent) 40%, transparent 65%),
