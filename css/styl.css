@@ -99,6 +99,9 @@ img { height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 h1, h2, h3, p, ul, dl, dd { margin: 0; }
+a[href^="tel:"] { white-space: nowrap; }   /* numer telefonu w jednym wierszu */
+h1, h2, h3 { text-wrap: balance; }   /* bez pojedynczego słowa w ostatnim wierszu tytułu */
+p { text-wrap: pretty; }
 ul { list-style: none; padding: 0; }
 
 :focus-visible { outline: 2px solid var(--limonka); outline-offset: 3px; }
@@ -145,7 +148,7 @@ ul { list-style: none; padding: 0; }
 .naglowek { position: fixed; inset: 0 0 auto; z-index: var(--z-naglowek); color: var(--bialy); transition: background-color var(--ruch); }
 .naglowek[data-przewiniety], .naglowek[data-menu-otwarte] { background: var(--noc); }
 .naglowek__pasek {
-  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px;   /* logo dokładnie na środku */
   height: var(--naglowek-h); padding-inline: var(--gutter); border-bottom: 1px solid var(--linia);
 }
 .naglowek__menu { justify-self: start; min-width: var(--cel-dotyku); min-height: var(--cel-dotyku); letter-spacing: .1em; text-align: left; }
@@ -153,6 +156,7 @@ ul { list-style: none; padding: 0; }
 .naglowek__logo img { width: var(--logo-szer); }
 .naglowek__akcje { justify-self: end; display: flex; align-items: center; gap: 28px; }
 .naglowek__akcje .przycisk { padding-inline: 16px; }
+.naglowek[data-menu-otwarte] .naglowek__akcje { visibility: hidden; }   /* przy otwartej szufladzie pigułka byłaby ucięta jej krawędzią */
 .naglowek__strefa { display: none; }
 
 /* nawigacja na telefonie: szuflada z lewej, rozwijane grupy */
@@ -287,6 +291,7 @@ ul { list-style: none; padding: 0; }
 .sekcja--krem { background: var(--krem); color: var(--noc); }
 .sekcja--karty { padding-bottom: var(--odstep-m); }
 .sekcja--dol-l { padding-bottom: var(--odstep-l); }
+.sekcja--dol-l:has(+ .baner) { padding-bottom: var(--odstep-m); }   /* baner ma własny odstęp: bez podwójnej przerwy na tym samym tle */
 
 .wstep { padding-block: var(--odstep-m); text-align: center; }
 .wstep__tresc { max-width: calc(var(--szer-leadu) + 2 * var(--gutter)); }
@@ -411,7 +416,7 @@ ul { list-style: none; padding: 0; }
 }
 
 /* ── sekcje podstron ─────────────────────────────────── */
-.przypis { margin-top: 20px; font-size: var(--fs-maly); color: var(--szalwia); }
+.przypis { max-width: 65ch; margin-top: 20px; font-size: var(--fs-maly); color: var(--szalwia); }
 .sekcja--krem .przypis { color: color-mix(in srgb, var(--noc) 75%, transparent); }
 .link-dalej { display: inline-flex; align-items: center; gap: 10px; min-height: var(--cel-dotyku); }
 .link-dalej svg { width: 20px; height: 20px; transition: translate var(--ruch); }
@@ -464,10 +469,13 @@ details[open]::details-content { block-size: auto; }
 @media (min-width: 1024px) { .faq__siatka { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; gap: 48px; } }
 
 /* zajęcia w siatce (wzorzec: strona zajęć) */
-.siatka-kart { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: var(--przerwa-kart); }
+/* siatki kart i karnetów: niepełny ostatni rząd stoi na środku, a nie przy lewej krawędzi */
+.siatka-kart, .cennik { --kolumny: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--przerwa-kart); }
+.siatka-kart > *, .cennik > * { flex: 0 0 calc((100% - (var(--kolumny) - 1) * var(--przerwa-kart)) / var(--kolumny)); }
+@media (min-width: 768px) { .siatka-kart, .cennik { --kolumny: 2; } }
+@media (min-width: 1024px) { .siatka-kart, .cennik { --kolumny: 4; } }
 
 /* karnety: karty na zielonym polu, kwota szeryfem, przycisk zawsze na dole */
-.cennik { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--przerwa-kart); }
 .cena { display: flex; flex-direction: column; gap: 14px; padding: var(--karta-wnetrze); border-radius: var(--promien-karta); background: var(--zielen-klubu); color: var(--bialy); }
 .cena__nazwa { font: 300 var(--fs-karta) / 1.4 var(--bezszeryf); }
 .cena__kwota { font: 300 var(--fs-tytul) / 1 var(--szeryf); }
@@ -480,6 +488,7 @@ details[open]::details-content { block-size: auto; }
 
 /* lista cen: nazwa i kwota w wierszu, grupy obok siebie */
 .cenniki { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--odstep-s) 48px; }
+.cenniki > :only-child { max-width: 720px; }   /* jedna lista cen nie ciągnie się na całą szerokość */
 .cenniki h3 { margin-bottom: 12px; font: 300 var(--fs-karta) / 1.4 var(--bezszeryf); }
 .ceny { border-top: 1px solid var(--linia-tresci); }
 .ceny > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--linia-tresci); }
@@ -582,7 +591,7 @@ details[open]::details-content { block-size: auto; }
 
 .stopka__dol { display: grid; gap: 12px; padding-top: 24px; font-size: .75rem; color: var(--szalwia); }
 .stopka__prawne { display: flex; flex-wrap: wrap; gap: 0 28px; }
-.stopka__prawne a { display: inline-flex; align-items: center; min-height: var(--cel-dotyku); color: var(--bialy); }
+.stopka__prawne a { display: inline-flex; align-items: center; min-height: var(--cel-dotyku); color: var(--bialy); white-space: nowrap; }
 @media (hover: hover) {
   .stopka__grupa li a:hover, .stopka__prawne a:hover { color: var(--limonka); }
   .stopka__akcje a:hover { background: var(--bialy); color: var(--noc); }
@@ -594,10 +603,11 @@ details[open]::details-content { block-size: auto; }
   .stopka__grupa { border-bottom: 0; border-top: 1px solid var(--linia); padding-top: 8px; }
   .stopka__grupa summary { pointer-events: none; }
   .stopka__grupa summary::after { content: none; }
-  .stopka__dol { grid-template-columns: 1fr auto; align-items: center; margin-top: var(--odstep-s); border-top: 1px solid var(--linia); }
+  .stopka__dol { margin-top: var(--odstep-s); border-top: 1px solid var(--linia); }
 }
 @media (min-width: 1024px) {
   .stopka__akcje ul { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .stopka__dol { grid-template-columns: 1fr auto; align-items: center; }
   .stopka__kolumny { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .stopka__akcje a { min-height: 150px; padding: 28px 24px; }
 }
@@ -609,10 +619,10 @@ details[open]::details-content { block-size: auto; }
   animation: wysun var(--ruch) both;
 }
 .zaproszenie[hidden] { display: none; }
-.zaproszenie__lewo { display: flex; align-items: center; padding: 16px 64px 16px 20px; background: var(--noc-gleboka); }
+.zaproszenie__lewo { display: flex; align-items: center; padding: 16px 64px 16px 20px; background: var(--zielen-klubu); }   /* odcina się od ciemnej stopki */
 .zaproszenie__lewo h2 { font: 300 var(--fs-lead) / var(--lh-tytul) var(--szeryf); }
 .zaproszenie__prawo { display: grid; gap: 12px; padding: 16px 20px 20px; background: var(--bialy); color: var(--noc); font-size: var(--fs-maly); }
-.zaproszenie__prawo p a { text-decoration: underline; text-underline-offset: 3px; }
+.zaproszenie__prawo p:not(.przyciski) a { text-decoration: underline; text-underline-offset: 3px; }
 .zaproszenie__zamknij { position: absolute; z-index: 1; top: 8px; right: 8px; display: grid; place-items: center; width: var(--cel-dotyku); height: var(--cel-dotyku); color: var(--bialy); }
 .zaproszenie__zamknij svg { width: 22px; height: 22px; }
 @media (min-width: 768px) {
