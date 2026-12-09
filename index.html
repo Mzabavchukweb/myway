@@ -84,149 +84,83 @@
 <div class="zaslona" data-zaslona hidden></div>
 
 <main id="tresc">
-<section class="hero" aria-labelledby="hero-tytul">
-    <div class="hero__kadry">
-      <picture class="hero__kadr">
-        <source media="(max-width: 767px), (max-aspect-ratio: 3 / 4)" srcset="img/hero-tel-390.webp 390w, img/hero-tel-780.webp 780w" width="390" height="1054" sizes="50vw">
-        <img class="hero__zdjecie" src="img/hero-720.webp" srcset="img/hero-720.webp 720w, img/hero-1080.webp 1080w, img/hero-1440.webp 1440w" width="720" height="900" sizes="50vw" fetchpriority="high" alt="Kobieta wiosłuje hantlą na ławce w ciemnej sali siłowni">
-      </picture>
-      <picture class="hero__kadr">
-        <source media="(max-width: 767px), (max-aspect-ratio: 3 / 4)" srcset="img/hero-2-tel-390.webp 390w, img/hero-2-tel-780.webp 780w" width="390" height="1054" sizes="50vw">
-        <img class="hero__zdjecie" src="img/hero-2-720.webp" srcset="img/hero-2-720.webp 720w, img/hero-2-1080.webp 1080w, img/hero-2-1440.webp 1440w" width="720" height="900" sizes="50vw" alt="Umięśniony mężczyzna odpoczywa w przysiadzie po treningu">
-      </picture>
-    </div>
+  <section class="hero" aria-labelledby="hero-tytul">
+    <picture class="hero__kadr">
+      <source media="(max-width: 767px), (max-aspect-ratio: 3 / 4)" srcset="img/hero-tel-480.webp 480w, img/hero-tel-780.webp 780w, img/hero-tel-1170.webp 1170w" width="480" height="960" sizes="100vw">
+      <img class="hero__zdjecie" src="img/hero-1200.webp" srcset="img/hero-1200.webp 1200w, img/hero-1600.webp 1600w, img/hero-2000.webp 2000w" width="1200" height="750" sizes="100vw" fetchpriority="high" alt="Kobieta wiosłuje hantlą na ławce w ciemnej sali siłowni">
+    </picture>
     <div class="kontener hero__tresc">
       <h1 class="hero__tytul" id="hero-tytul">MyWay <em>of Life</em></h1>
-      <p class="hero__lead">To nie tylko miejsce. To styl życia.</p>
+      <p class="hero__lead">Siłownia SportsArt Premium, zajęcia grupowe, reformery, squash i&nbsp;sauna. Pierwszy trening z&nbsp;trenerem personalnym jest bezpłatny.</p>
       <p class="przyciski">
-        <a class="przycisk przycisk--jasny" href="https://myway-szczecin.cms.efitness.com.pl/kup-karnet">Kup karnet</a>
-        <a class="przycisk przycisk--obrys" href="tel:+48513590488">Umów bezpłatny trening</a>
+        <a class="przycisk przycisk--jasny" href="tel:+48513590488">Umów bezpłatny trening</a>
+        <a class="przycisk przycisk--obrys" href="https://myway-szczecin.cms.efitness.com.pl/kup-karnet">Kup karnet od 179 zł</a>
       </p>
-      <p class="hero__cena">Karnety od 179 zł. Kupisz je online w&nbsp;eFitness.</p>
     </div>
     <a class="hero__dalej" href="#o-klubie" aria-label="Przewiń do opisu klubu"><svg aria-hidden="true"><use href="#i-dol"/></svg></a>
   </section>
 
   <section class="sekcja wstep" id="o-klubie" aria-labelledby="wstep-tytul">
     <div class="kontener wstep__tresc">
-      <h2 class="wstep__tytul" id="wstep-tytul">Ruch, regeneracja i&nbsp;relacje</h2>
+      <h2 class="lead" id="wstep-tytul">To nie tylko miejsce. To styl życia.</h2>
       <p class="lead">Siłownia, zajęcia, reformery, squash, kosmetologia i&nbsp;sauna. Wszystko pod jednym dachem na Warszewie.</p>
+      <p class="przyciski przyciski--srodek">
+        <a class="przycisk przycisk--jasny" href="https://myway-szczecin.cms.efitness.com.pl/kalendarz-zajec">Zobacz grafik</a>
+      </p>
     </div>
   </section>
 
-  <section class="sekcja oferta" aria-labelledby="oferta-tytul">
-    <div class="kontener">
-      <h2 class="tytul oferta__tytul" id="oferta-tytul">Odkryj swój sposób na <em>MyWay</em></h2>
-      <div class="bloki">
-        <article class="blok blok--poziom" aria-labelledby="o-trening-tytul">
-          <img class="blok__zdjecie" src="img/o-trening-640.webp" srcset="img/o-trening-640.webp 640w, img/o-trening-960.webp 960w, img/o-trening-1280.webp 1280w" width="640" height="427" sizes="(min-width: 768px) 55vw, 90vw" loading="lazy" alt="Trening BJJ w MyWay: zawodniczka wykonuje dźwignię na trenerze, w tle drugi trener">
-          <div class="blok__tresc">
-            <h3 class="blok__tytul" id="o-trening-tytul">Siłownia i&nbsp;sporty walki</h3>
-            <p>Sprzęt SportsArt Premium, wolne ciężary i&nbsp;trenerzy na sali. Do tego Hyrox, sztangi i&nbsp;BJJ z&nbsp;Maciejem Pawłowskim.</p>
-            <p class="przyciski">
-              <a class="przycisk przycisk--jasny" href="silownia/">Poznaj siłownię</a>
-              <a class="przycisk przycisk--obrys" href="https://myway-szczecin.cms.efitness.com.pl/kalendarz-zajec">Zobacz grafik</a>
-            </p>
-          </div>
-        </article>
-
-        <article class="blok blok--pion" aria-labelledby="o-ruch-tytul">
-          <img class="blok__zdjecie" src="img/o-ruch-600.webp" srcset="img/o-ruch-600.webp 600w, img/o-ruch-1200.webp 1200w" width="600" height="750" sizes="(min-width: 768px) 55vw, 90vw" loading="lazy" alt="Instruktorka Reformway poprawia ułożenie ćwiczącej na reformerze">
-          <div class="blok__tresc">
-            <h3 class="blok__tytul" id="o-ruch-tytul">Zajęcia i&nbsp;Reformway</h3>
-            <p>Około 70 godzin zajęć w&nbsp;tygodniu, od jogi i&nbsp;pilatesu po Hyrox i&nbsp;zumbę. Na reformerach Balanced Body ćwiczysz w&nbsp;grupie od 3 do 5 osób.</p>
-            <p class="przyciski">
-              <a class="przycisk przycisk--jasny" href="https://myway-szczecin.cms.efitness.com.pl/kalendarz-zajec">Zobacz grafik</a>
-              <a class="przycisk przycisk--obrys" href="https://app.fitssey.com/MywayReformway/backoffice.v4/schedule">Zapisz się na Reformway</a>
-            </p>
-          </div>
-        </article>
-
-        <article class="blok blok--kwadrat" aria-labelledby="o-regeneracja-tytul">
-          <img class="blok__zdjecie" src="img/o-regeneracja-520.webp" srcset="img/o-regeneracja-520.webp 520w, img/o-regeneracja-1040.webp 1040w" width="520" height="520" sizes="(min-width: 768px) 55vw, 90vw" loading="lazy" alt="Kosmetolożka Myself Cosmetology w gabinecie">
-          <div class="blok__tresc">
-            <h3 class="blok__tytul" id="o-regeneracja-tytul">Sauna i&nbsp;Myself Cosmetology</h3>
-            <p>Sauna fińska w&nbsp;obu szatniach. W&nbsp;gabinecie Myself zabiegi na regenerację, nawilżenie skóry i&nbsp;redukcję napięcia.</p>
-            <p class="przyciski">
-              <a class="przycisk przycisk--jasny" href="https://booksy.com/pl-pl/347736_myself-cosmetology_salon-kosmetyczny_18078_szczecin">Umów wizytę w&nbsp;Myself</a>
-              <a class="przycisk przycisk--obrys" href="strefa-relaksu/">Sauna i&nbsp;strefa relaksu</a>
-            </p>
-          </div>
-        </article>
-
-        <article class="blok blok--pion" aria-labelledby="o-relacje-tytul">
-          <img class="blok__zdjecie" src="img/o-relacje-600.webp" srcset="img/o-relacje-600.webp 600w, img/o-relacje-1200.webp 1200w" width="600" height="750" sizes="(min-width: 768px) 55vw, 90vw" loading="lazy" alt="Recepcja i Fit bar MyWay: klubowiczka rozmawia z recepcjonistką">
-          <div class="blok__tresc">
-            <h3 class="blok__tytul" id="o-relacje-tytul">Squash, kawiarnia i&nbsp;klubik</h3>
-            <p>Dwa korty squasha z&nbsp;rezerwacją online. W&nbsp;kawiarni kawa albo koktajl z&nbsp;Fit baru, a&nbsp;dzieci bawią się w&nbsp;klubiku z&nbsp;animatorkami.</p>
-            <p class="przyciski">
-              <a class="przycisk przycisk--jasny" href="https://player.playmore.pl/reservation/80/courts">Zarezerwuj kort</a>
-              <a class="przycisk przycisk--obrys" href="wydarzenia/">Warsztaty i&nbsp;eventy</a>
-            </p>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="sekcja sekcja--karty sekcja--krem" aria-labelledby="zespol-tytul">
-    <div class="kontener wprowadzenie">
-      <h2 class="tytul" id="zespol-tytul">Poznaj MyWay Team</h2>
-    </div>
+  <section class="sekcja sekcja--karty" aria-labelledby="sciezki-tytul">
+    <h2 class="sr-only" id="sciezki-tytul">Jak korzystasz z&nbsp;MyWay</h2>
     <div class="karuzela" data-karuzela>
-      <ul class="karuzela__tor" tabindex="0" aria-label="Zespół MyWay, przewijane w poziomie">
+      <ul class="karuzela__tor" tabindex="0" aria-label="Jak korzystasz z MyWay, przewijane w poziomie">
         <li class="karta karta--wysoka" data-karta>
-          <img class="karta__zdjecie" src="img/os-julia-422.webp" srcset="img/os-julia-422.webp 422w, img/os-julia-844.webp 844w" width="422" height="578" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Julia">
-          <h3 class="karta__tytul">Julia</h3>
-          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="zespol-tytul-julia" aria-label="Więcej: Julia" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
-          <div class="karta__wiecej" id="zespol-tytul-julia">
-            <p>Modelowanie sylwetki, trening obwodowy oraz brzuch, uda i&nbsp;pośladki.</p>
+          <img class="karta__zdjecie" src="img/k-silownia-422.webp" srcset="img/k-silownia-422.webp 422w, img/k-silownia-844.webp 844w" width="422" height="578" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Kobieta z hantlami na siłowni, zdjęcie czarno-białe">
+          <h3 class="karta__tytul">Siłownia</h3>
+          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="k-silownia" aria-label="Więcej: Siłownia" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="karta__wiecej" id="k-silownia">
+            <p>Sprzęt SportsArt Premium. Cardio przy dużym oknie z&nbsp;widokiem na drzewa.</p>
+            <a class="przycisk przycisk--obrys" href="silownia/">Poznaj siłownię</a>
           </div>
         </li>
 
         <li class="karta karta--wysoka" data-karta>
-          <img class="karta__zdjecie" src="img/os-dagmara-422.webp" srcset="img/os-dagmara-422.webp 422w, img/os-dagmara-844.webp 844w" width="422" height="578" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Dagmara">
-          <h3 class="karta__tytul">Dagmara</h3>
-          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="zespol-tytul-dagmara" aria-label="Więcej: Dagmara" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
-          <div class="karta__wiecej" id="zespol-tytul-dagmara">
-            <p>Sztangi i&nbsp;pilates.</p>
+          <img class="karta__zdjecie" src="img/k-zajecia-422.webp" srcset="img/k-zajecia-422.webp 422w, img/k-zajecia-844.webp 844w" width="422" height="578" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Trener MyWay prowadzi rozciąganie na zajęciach grupowych">
+          <h3 class="karta__tytul">Zajęcia</h3>
+          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="k-zajecia" aria-label="Więcej: Zajęcia" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="karta__wiecej" id="k-zajecia">
+            <p>Około 70 godzin zajęć w&nbsp;tygodniu. Od jogi i&nbsp;pilatesu po Hyrox i&nbsp;zumbę.</p>
+            <a class="przycisk przycisk--obrys" href="https://myway-szczecin.cms.efitness.com.pl/kalendarz-zajec">Zobacz grafik</a>
           </div>
         </li>
 
         <li class="karta karta--wysoka" data-karta>
-          <img class="karta__zdjecie" src="img/os-daniel-422.webp" srcset="img/os-daniel-422.webp 422w, img/os-daniel-844.webp 844w" width="422" height="578" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Daniel">
-          <h3 class="karta__tytul">Daniel</h3>
-          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="zespol-tytul-daniel" aria-label="Więcej: Daniel" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
-          <div class="karta__wiecej" id="zespol-tytul-daniel">
-            <p>Fat killer boost, body shape, sztangi i&nbsp;pilates.</p>
+          <img class="karta__zdjecie" src="img/k-reformway-422.webp" srcset="img/k-reformway-422.webp 422w, img/k-reformway-844.webp 844w" width="422" height="578" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Instruktorka Reformway poprawia ułożenie ćwiczącej na reformerze">
+          <h3 class="karta__tytul">Reformway</h3>
+          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="k-reformway" aria-label="Więcej: Reformway" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="karta__wiecej" id="k-reformway">
+            <p>Pilates na reformerach Balanced Body. Grupy od 3 do 5 osób.</p>
+            <a class="przycisk przycisk--obrys" href="https://app.fitssey.com/MywayReformway/backoffice.v4/schedule">Zapisz się</a>
           </div>
         </li>
 
         <li class="karta karta--wysoka" data-karta>
-          <img class="karta__zdjecie" src="img/os-michal-422.webp" srcset="img/os-michal-422.webp 422w, img/os-michal-844.webp 844w" width="422" height="578" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Michał">
-          <h3 class="karta__tytul">Michał</h3>
-          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="zespol-tytul-michal" aria-label="Więcej: Michał" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
-          <div class="karta__wiecej" id="zespol-tytul-michal">
-            <p>Cross, Hyrox i&nbsp;mocny brzuch.</p>
+          <img class="karta__zdjecie" src="img/k-trening-422.webp" srcset="img/k-trening-422.webp 422w, img/k-trening-844.webp 844w" width="422" height="578" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Uśmiechnięta instruktorka MyWay w sali do zajęć">
+          <h3 class="karta__tytul">Treningi personalne</h3>
+          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="k-trening" aria-label="Więcej: Treningi personalne" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="karta__wiecej" id="k-trening">
+            <p>Plan pod Twój cel i&nbsp;możliwości. Pierwszy trening wprowadzający jest bezpłatny.</p>
+            <a class="przycisk przycisk--obrys" href="tel:+48513590488">Umów trening</a>
           </div>
         </li>
 
         <li class="karta karta--wysoka" data-karta>
-          <img class="karta__zdjecie" src="img/os-kamila-422.webp" srcset="img/os-kamila-422.webp 422w, img/os-kamila-844.webp 844w" width="422" height="578" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Kamila">
-          <h3 class="karta__tytul">Kamila</h3>
-          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="zespol-tytul-kamila" aria-label="Więcej: Kamila" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
-          <div class="karta__wiecej" id="zespol-tytul-kamila">
-            <p>Power pilates, trening obwodowy i&nbsp;brazylijskie pośladki.</p>
-          </div>
-        </li>
-
-        <li class="karta karta--wysoka" data-karta>
-          <img class="karta__zdjecie" src="img/os-krzysztof-422.webp" srcset="img/os-krzysztof-422.webp 422w, img/os-krzysztof-844.webp 844w" width="422" height="578" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Krzysztof">
-          <h3 class="karta__tytul">Krzysztof</h3>
-          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="zespol-tytul-krzysztof" aria-label="Więcej: Krzysztof" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
-          <div class="karta__wiecej" id="zespol-tytul-krzysztof">
-            <p>Zdrowy kręgosłup, ninja warrior i&nbsp;kalistenika.</p>
+          <img class="karta__zdjecie" src="img/k-squash-422.webp" srcset="img/k-squash-422.webp 422w, img/k-squash-844.webp 844w" width="422" height="578" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Mecz squasha na korcie MyWay">
+          <h3 class="karta__tytul">Squash</h3>
+          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="k-squash" aria-label="Więcej: Squash" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="karta__wiecej" id="k-squash">
+            <p>Kort z&nbsp;klimatyzacją. Rezerwacja online i&nbsp;Akademia Squasha.</p>
+            <a class="przycisk przycisk--obrys" href="https://player.playmore.pl/reservation/80/courts">Zarezerwuj kort</a>
           </div>
         </li>
 
@@ -239,39 +173,227 @@
     </div>
   </section>
 
+  <section class="trening" aria-labelledby="trening-tytul">
+    <div class="trening__tresc">
+      <h2 class="trening__tytul" id="trening-tytul">Trenuj mocniej. Po&nbsp;swojemu.</h2>
+      <p class="trening__lead">Trenerzy na sali podejdą, pomogą i&nbsp;odpowiedzą na pytania.</p>
+      <p class="przyciski">
+        <a class="przycisk przycisk--jasny" href="https://myway-szczecin.cms.efitness.com.pl/kup-karnet">Kup karnet</a>
+        <a class="przycisk przycisk--obrys" href="silownia/">Poznaj siłownię</a>
+      </p>
+    </div>
+    <picture class="trening__kadr">
+      <source media="(max-width: 1023px)" srcset="img/trening-stock-tel-480.webp 480w, img/trening-stock-tel-780.webp 780w, img/trening-stock-tel-1080.webp 1080w" width="480" height="716" sizes="100vw">
+      <img class="trening__zdjecie" src="img/trening-stock-800.webp" srcset="img/trening-stock-800.webp 800w, img/trening-stock-1200.webp 1200w, img/trening-stock-1600.webp 1600w" width="800" height="842" sizes="58vw" loading="lazy" alt="Umięśniony mężczyzna odpoczywa w przysiadzie po treningu">
+    </picture>
+  </section>
 
-  <section class="sekcja opowiesc opowiesc--odwrocona" aria-labelledby="wizyta-tytul">
-    <div class="kontener opowiesc__siatka">
-      <div class="opowiesc__tresc">
-        <h2 class="tytul" id="wizyta-tytul">Przyjdź jako gość, zostań na dłużej</h2>
-        <p>Pierwsze wejście i&nbsp;trening wprowadzający są u&nbsp;nas gratis. Zadzwoń, a&nbsp;umówimy dzień.</p>
-        <p class="przyciski"><a class="przycisk przycisk--jasny" href="tel:+48513590488">Umów bezpłatny trening</a></p>
-
+  <section class="sekcja klub" aria-labelledby="klub-tytul">
+    <div class="kontener">
+      <div class="klub__pasek">
+        <a class="przycisk przycisk--jasny" href="https://www.google.com/maps/search/?api=1&amp;query=Myway+Fitness+ul.+Sarnia+8+71-777+Szczecin">Wyznacz trasę</a>
       </div>
-      <img class="opowiesc__zdjecie" src="img/k-trening-422.webp" srcset="img/k-trening-422.webp 422w, img/k-trening-844.webp 844w" width="422" height="578" sizes="(min-width: 1024px) 44vw, 90vw" loading="lazy" alt="Uśmiechnięta instruktorka MyWay w sali do zajęć">
+      <div class="klub__panel">
+        <div class="klub__karta">
+          <img class="klub__zdjecie" src="img/klub-616.webp" srcset="img/klub-616.webp 616w, img/klub-1232.webp 1232w" width="616" height="545" sizes="(min-width: 768px) 45vw, 90vw" loading="lazy" alt="Kobieta ćwiczy na macie w przyciemnionej sali treningowej">
+          <div class="klub__nazwa">
+            <h2 id="klub-tytul">Warszewo</h2>
+            <a class="klub__adres" href="https://www.google.com/maps/search/?api=1&amp;query=Myway+Fitness+ul.+Sarnia+8+71-777+Szczecin">ul. Sarnia 8, 71-777 Szczecin <svg aria-hidden="true"><use href="#i-dalej"/></svg></a>
+          </div>
+        </div>
+        <dl class="klub__info">
+          <div>
+            <dt class="wersaliki">Godziny otwarcia</dt>
+            <dd>Pon.–pt. 6:00–23:00<br>Sob.–niedz. 8:00–18:00</dd>
+          </div>
+          <div>
+            <dt class="wersaliki">Kontakt</dt>
+            <dd><a href="tel:+48513590488">+48 513 590 488</a><br><a href="mailto:kontakt@mywayfitness.pl">kontakt@mywayfitness.pl</a></dd>
+          </div>
+          <div>
+            <dt class="wersaliki">Na miejscu</dt>
+            <dd>Parking przy klubie, sauna w&nbsp;obu szatniach, kawiarnia i&nbsp;klubik dla dzieci z&nbsp;animatorkami.</dd>
+          </div>
+          <div>
+            <dt class="wersaliki">Karty sportowe</dt>
+            <dd>Honorujemy karty Medicover Sport.</dd>
+          </div>
+        </dl>
+      </div>
     </div>
   </section>
 
-  <section class="sekcja motyw-ciemny czlonkostwo-skrot" aria-labelledby="karnet-tytul">
-    <div class="kontener czlonkostwo-skrot__siatka">
-      <h2 class="tytul" id="karnet-tytul">Więcej niż <em>karnet</em></h2>
-      <div class="czlonkostwo-skrot__tresc">
-        <p class="lead">Siłownia, około 70 godzin zajęć w&nbsp;tygodniu i&nbsp;sauna fińska w&nbsp;jednym karnecie. Honorujemy karty Medicover Sport.</p>
-        <p>Karnety od 179 zł miesięcznie: Student / Senior (wejście do 15:00, dla studentów i&nbsp;osób po 55. roku życia) albo MyWay 360, w&nbsp;którym płacisz z&nbsp;góry za 9 miesięcy i&nbsp;trenujesz 12. Karnet kupisz online w&nbsp;eFitness.</p>
-        <p class="przyciski">
-          <a class="przycisk przycisk--jasny" href="https://myway-szczecin.cms.efitness.com.pl/kup-karnet">Kup karnet</a>
-          <a class="przycisk przycisk--obrys" href="czlonkostwo/">Porównaj karnety</a>
-        </p>
+  <section class="sekcja sekcja--krem sekcja--dol-l" aria-labelledby="zajecia-tytul">
+    <div class="kontener wprowadzenie wprowadzenie--z-przyciskami">
+      <div>
+        <h2 class="tytul" id="zajecia-tytul">Około 70 godzin zajęć tygodniowo</h2>
+        <p class="wprowadzenie__lead">Prowadzą je instruktorzy z&nbsp;certyfikatami. Zapisy w&nbsp;grafiku online, w&nbsp;aplikacji lub w&nbsp;recepcji.</p>
+      </div>
+      <p class="przyciski">
+        <a class="przycisk przycisk--ciemny" href="https://myway-szczecin.cms.efitness.com.pl/kalendarz-zajec">Zobacz grafik</a>
+      </p>
+    </div>
+    <div class="karuzela" data-karuzela>
+      <ul class="karuzela__tor" tabindex="0" aria-label="Wybrane zajęcia, przewijane w poziomie">
+        <li class="karta karta--zajecia" data-karta>
+          <img class="karta__zdjecie" src="img/z-hyrox-422.webp" srcset="img/z-hyrox-422.webp 422w, img/z-hyrox-844.webp 844w" width="422" height="402" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Biegacz w ruchu na tle rozmytej hali">
+          <h3 class="karta__tytul">Hyrox</h3>
+          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="z-hyrox" aria-label="Więcej: Hyrox" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="karta__wiecej" id="z-hyrox">
+            <p>Bieganie, siła i&nbsp;trening funkcjonalny w&nbsp;jednym. Budujesz wytrzymałość i&nbsp;moc.</p>
+            <a class="przycisk przycisk--obrys" href="https://myway-szczecin.cms.efitness.com.pl/kalendarz-zajec">Grafik</a>
+          </div>
+        </li>
+
+        <li class="karta karta--zajecia" data-karta>
+          <img class="karta__zdjecie" src="img/z-pilates-422.webp" srcset="img/z-pilates-422.webp 422w, img/z-pilates-844.webp 844w" width="422" height="402" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Kobieta z małą piłką do pilatesu na macie">
+          <h3 class="karta__tytul">Pilates</h3>
+          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="z-pilates" aria-label="Więcej: Pilates" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="karta__wiecej" id="z-pilates">
+            <p>Mata, power pilates, pilates i&nbsp;mobility. Siła i&nbsp;świadomy ruch.</p>
+            <a class="przycisk przycisk--obrys" href="https://myway-szczecin.cms.efitness.com.pl/kalendarz-zajec">Grafik</a>
+          </div>
+        </li>
+
+        <li class="karta karta--zajecia" data-karta>
+          <img class="karta__zdjecie" src="img/z-stretching-422.webp" srcset="img/z-stretching-422.webp 422w, img/z-stretching-844.webp 844w" width="422" height="402" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Kobieta rozciąga się na macie w jasnej sali">
+          <h3 class="karta__tytul">Stretching i&nbsp;joga</h3>
+          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="z-stretching" aria-label="Więcej: Stretching i joga" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="karta__wiecej" id="z-stretching">
+            <p>Mobilność i&nbsp;elastyczność. Chwila oddechu od codziennego tempa.</p>
+            <a class="przycisk przycisk--obrys" href="https://myway-szczecin.cms.efitness.com.pl/kalendarz-zajec">Grafik</a>
+          </div>
+        </li>
+
+        <li class="karta karta--zajecia" data-karta>
+          <img class="karta__zdjecie" src="img/z-kregoslup-422.webp" srcset="img/z-kregoslup-422.webp 422w, img/z-kregoslup-844.webp 844w" width="422" height="402" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Uśmiechnięta kobieta w trakcie rozciągania, zdjęcie czarno-białe">
+          <h3 class="karta__tytul">Zdrowy kręgosłup</h3>
+          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="z-kregoslup" aria-label="Więcej: Zdrowy kręgosłup" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="karta__wiecej" id="z-kregoslup">
+            <p>Ćwiczenia na ruchomość kręgosłupa. Prowadzą m.in. Krzysztof, Jakub i&nbsp;Agnieszka.</p>
+            <a class="przycisk przycisk--obrys" href="https://myway-szczecin.cms.efitness.com.pl/kalendarz-zajec">Grafik</a>
+          </div>
+        </li>
+
+        <li class="karta karta--zajecia" data-karta>
+          <img class="karta__zdjecie" src="img/z-sztangi-422.webp" srcset="img/z-sztangi-422.webp 422w, img/z-sztangi-844.webp 844w" width="422" height="402" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Kobieta z hantlą przy stojaku na sztangę, zdjęcie czarno-białe">
+          <h3 class="karta__tytul">Sztangi</h3>
+          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="z-sztangi" aria-label="Więcej: Sztangi" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="karta__wiecej" id="z-sztangi">
+            <p>Trening z&nbsp;obciążeniem w&nbsp;grupie. Prowadzą Dagmara i&nbsp;Daniel.</p>
+            <a class="przycisk przycisk--obrys" href="https://myway-szczecin.cms.efitness.com.pl/kalendarz-zajec">Grafik</a>
+          </div>
+        </li>
+
+        <li class="karta karta--zajecia" data-karta>
+          <img class="karta__zdjecie" src="img/z-obwodowy-422.webp" srcset="img/z-obwodowy-422.webp 422w, img/z-obwodowy-844.webp 844w" width="422" height="402" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Hantle na stojaku na siłowni">
+          <h3 class="karta__tytul">Trening obwodowy</h3>
+          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="z-obwodowy" aria-label="Więcej: Trening obwodowy" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="karta__wiecej" id="z-obwodowy">
+            <p>Trening obwodowy z&nbsp;Julią, Kamilą i&nbsp;Olą.</p>
+            <a class="przycisk przycisk--obrys" href="https://myway-szczecin.cms.efitness.com.pl/kalendarz-zajec">Grafik</a>
+          </div>
+        </li>
+
+        <li class="karta karta--zajecia" data-karta>
+          <img class="karta__zdjecie" src="img/z-walka-422.webp" srcset="img/z-walka-422.webp 422w, img/z-walka-844.webp 844w" width="422" height="402" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Trening BJJ na macie">
+          <h3 class="karta__tytul">Sporty walki</h3>
+          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="z-walka" aria-label="Więcej: Sporty walki" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="karta__wiecej" id="z-walka">
+            <p>BJJ z&nbsp;Maciejem Pawłowskim, mistrzem Polski i&nbsp;medalistą mistrzostw Europy.</p>
+            <a class="przycisk przycisk--obrys" href="https://myway-szczecin.cms.efitness.com.pl/kalendarz-zajec">Grafik</a>
+          </div>
+        </li>
+
+
+
+      </ul>
+      <p class="karuzela__strzalki">
+        <button type="button" aria-label="Poprzednie zajęcia" data-karuzela-wstecz><svg aria-hidden="true"><use href="#i-wstecz"/></svg></button>
+        <button type="button" aria-label="Następne zajęcia" data-karuzela-dalej><svg aria-hidden="true"><use href="#i-dalej"/></svg></button>
+      </p>
+    </div>
+  </section>
+
+  <section class="sekcja sekcja--dol-l" aria-labelledby="wellness-tytul">
+    <div class="kontener wprowadzenie">
+      <h2 class="tytul tytul--szeroki" id="wellness-tytul">Regeneracja to nie luksus</h2>
+      <p class="wprowadzenie__lead">Po wysiłku sauna, gabinet kosmetologiczny albo spokojny wieczór na reformerze. Bez wychodzenia z&nbsp;klubu.</p>
+    </div>
+    <div class="karuzela" data-karuzela>
+      <ul class="karuzela__tor" tabindex="0" aria-label="Regeneracja i pielęgnacja, przewijane w poziomie">
+        <li class="karta karta--wysoka" data-karta>
+          <img class="karta__zdjecie" src="img/w-myself-422.webp" srcset="img/w-myself-422.webp 422w, img/w-myself-844.webp 844w" width="422" height="578" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Kobieta z ręcznikiem na włosach odpoczywa podczas zabiegu na twarz">
+          <h3 class="karta__tytul">Myself Cosmetology</h3>
+          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="w-myself" aria-label="Więcej: Myself Cosmetology" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="karta__wiecej" id="w-myself">
+            <p>Zabiegi na regenerację, nawilżenie skóry i&nbsp;redukcję napięcia. Przyjmują Magda i&nbsp;Kornelia.</p>
+            <a class="przycisk przycisk--obrys" href="https://booksy.com/pl-pl/347736_myself-cosmetology_salon-kosmetyczny_18078_szczecin">Umów wizytę</a>
+          </div>
+        </li>
+
+        <li class="karta karta--wysoka" data-karta>
+          <img class="karta__zdjecie" src="img/w-reformer-422.webp" srcset="img/w-reformer-422.webp 422w, img/w-reformer-844.webp 844w" width="422" height="578" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Trenerki Reformway siedzą razem na podłodze studia">
+          <h3 class="karta__tytul">Wieczorny Reformer</h3>
+          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="w-reformer" aria-label="Więcej: Wieczorny Reformer" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="karta__wiecej" id="w-reformer">
+            <p>Przygaszone światła i&nbsp;spokojna muzyka. Po treningu sauna.</p>
+            <a class="przycisk przycisk--obrys" href="https://app.fitssey.com/MywayReformway/backoffice.v4/schedule">Zapisz się</a>
+          </div>
+        </li>
+
+        <li class="karta karta--wysoka" data-karta>
+          <img class="karta__zdjecie" src="img/w-relaks-422.webp" srcset="img/w-relaks-422.webp 422w, img/w-relaks-844.webp 844w" width="422" height="578" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Recepcja i Fit bar MyWay">
+          <h3 class="karta__tytul">Sauna i&nbsp;strefa relaksu</h3>
+          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="w-relaks" aria-label="Więcej: Sauna i strefa relaksu" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="karta__wiecej" id="w-relaks">
+            <p>Sauna fińska w&nbsp;obu szatniach i&nbsp;kawiarnia z&nbsp;Fit barem. W&nbsp;budynku restauracja Sushi Kushi.</p>
+            <a class="przycisk przycisk--obrys" href="strefa-relaksu/">Poznaj strefę relaksu</a>
+          </div>
+        </li>
+
+        <li class="karta karta--wysoka" data-karta>
+          <img class="karta__zdjecie" src="img/w-eventy-422.webp" srcset="img/w-eventy-422.webp 422w, img/w-eventy-844.webp 844w" width="422" height="578" sizes="(min-width: 1024px) 29vw, (min-width: 768px) 45vw, 85vw" loading="lazy" alt="Trenerki Reformway pokazują serce z dłoni">
+          <h3 class="karta__tytul">Warsztaty i&nbsp;eventy</h3>
+          <button class="karta__ikona" type="button" aria-expanded="false" aria-controls="w-eventy" aria-label="Więcej: Warsztaty i eventy" data-karta-przelacz><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <div class="karta__wiecej" id="w-eventy">
+            <p>Weekendowe spotkania z&nbsp;fizjoterapeutą, trenerami i&nbsp;dietetykiem. Wydarzenia w&nbsp;klubie i&nbsp;poza nim.</p>
+            <a class="przycisk przycisk--obrys" href="wydarzenia/">Zobacz warsztaty</a>
+          </div>
+        </li>
+
+
+      </ul>
+      <p class="karuzela__strzalki">
+        <button type="button" aria-label="Poprzednie" data-karuzela-wstecz><svg aria-hidden="true"><use href="#i-wstecz"/></svg></button>
+        <button type="button" aria-label="Następne" data-karuzela-dalej><svg aria-hidden="true"><use href="#i-dalej"/></svg></button>
+      </p>
+    </div>
+  </section>
+
+  <section class="sekcja baner" aria-labelledby="baner-tytul">
+    <div class="kontener">
+      <div class="baner__ramka">
+        <div class="baner__tresc">
+          <h2 class="tytul" id="baner-tytul">Zostań z&nbsp;nami na dłużej</h2>
+          <p class="baner__lead">Karnety od 179 zł. Kupisz je online.</p>
+          <a class="przycisk przycisk--jasny" href="https://myway-szczecin.cms.efitness.com.pl/kup-karnet">Wybierz karnet</a>
+        </div>
+        <picture class="baner__kadr">
+          <source media="(max-width: 767px)" srcset="img/baner-tel-390.webp 390w, img/baner-tel-780.webp 780w" width="390" height="325" sizes="90vw">
+          <img class="baner__zdjecie" src="img/baner-680.webp" srcset="img/baner-680.webp 680w, img/baner-1360.webp 1360w" width="680" height="557" sizes="(min-width: 1915px) 855px, 47vw" loading="lazy" alt="Trenerki Reformway w strojach sportowych w jasnym studiu">
+        </picture>
       </div>
     </div>
   </section>
+
 </main>
 
-  <div class="sekcja sekcja--wizyta">
-    <div class="kontener">
-    <section class="wizyta" aria-labelledby="dojazd-tytul">
+<footer class="stopka">
+  <div class="kontener">
+        <section class="wizyta" aria-labelledby="stopka-tytul">
       <div class="wizyta__kontakt">
-        <h2 class="tytul" id="dojazd-tytul">Do zobaczenia na Warszewie</h2>
+        <h2 class="tytul" id="stopka-tytul">Do zobaczenia na Warszewie</h2>
         <dl class="wizyta__dane">
           <div>
             <dt class="wersaliki">Adres</dt>
@@ -303,11 +425,6 @@
       <iframe class="wizyta__mapa" src="https://maps.google.com/maps?q=Myway+Fitness,+ul.+Sarnia+8,+71-777+Szczecin&amp;z=15&amp;hl=pl&amp;output=embed" title="Mapa dojazdu: MyWay Fitness, ul. Sarnia 8, Szczecin" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </section>
 
-    </div>
-  </div>
-
-<footer class="stopka">
-  <div class="kontener">
 
     <nav class="stopka__akcje" aria-label="Zapisy online">
       <ul>

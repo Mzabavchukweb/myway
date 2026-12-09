@@ -231,28 +231,24 @@ h1 em, h2 em, h3 em, .stopka__claim em { font-family: var(--kursywa); font-style
 
 /* ── hero: trzy filmy obok siebie (na telefonie jeden montaż pionowy), tekst w lewym dolnym rogu ── */
 .hero { position: relative; display: grid; align-items: end; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; background: var(--espresso); }
-/* dwa kadry obok siebie: na telefonie i pionowym tablecie w górnych 62% ekranu (tekst pod nimi), od poziomego tabletu na całej wysokości */
-.hero__kadry { position: absolute; inset: 0 0 38%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--espresso); }
-.hero__kadr { display: block; min-height: 0; overflow: hidden; }
-.hero__zdjecie { width: 100%; height: 100%; object-fit: cover; }
-/* telefon: przyciemnienie pod menu u góry, zdjęcia przechodzą w tło espresso tam, gdzie zaczyna się tekst */
+.hero__kadr { position: absolute; inset: 0; background: var(--espresso); }
+.hero__zdjecie { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
 .hero::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg,
     color-mix(in srgb, var(--espresso) 50%, transparent) 0%,
-    transparent 18%,
-    transparent 40%,
-    var(--espresso) 62%);
+    transparent 25%,
+    color-mix(in srgb, var(--espresso) 20%, transparent) 45%,
+    color-mix(in srgb, var(--espresso) 85%, transparent) 78%,
+    var(--espresso) 100%);
 }
 .hero__tresc { position: relative; z-index: 1; padding-bottom: calc(var(--cel-dotyku) + 48px); }
 .hero__tytul { font-size: var(--fs-hero); font-weight: 700; line-height: 1.02; letter-spacing: -.02em; }
-.hero__lead { max-width: 26em; margin-block: 16px 28px; font-size: var(--fs-lead); line-height: 1.35; }
-.hero__cena { margin-top: 16px; font-size: var(--fs-maly); color: var(--t-tekst-2); }
+.hero__lead { max-width: 32em; margin-block: 16px 28px; font-size: var(--fs-tekst); line-height: var(--lh-tekst); }
 .hero__dalej { position: absolute; z-index: 1; left: 50%; bottom: 28px; translate: -50% 0; display: grid; place-items: center; width: 64px; height: var(--cel-dotyku); }
 .hero__dalej svg { width: 36px; height: 18px; }
 /* od tabletu poziomego: zdjęcie poziome, przyciemnienie od lewej pod tytułem, większy tytuł */
 @media (min-width: 768px) and (min-aspect-ratio: 3 / 4) {
-  .hero__kadry { inset: 0; gap: 0; }
   .hero::after {
     background:
       linear-gradient(90deg, color-mix(in srgb, var(--espresso) 80%, transparent) 0%, color-mix(in srgb, var(--espresso) 40%, transparent) 40%, transparent 65%),
@@ -324,9 +320,8 @@ h1 em, h2 em, h3 em, .stopka__claim em { font-family: var(--kursywa); font-style
 .sekcja--dol-l:has(+ .baner) { padding-bottom: var(--odstep-m); }   /* baner ma własny odstęp: bez podwójnej przerwy na tym samym tle */
 
 .wstep { padding-block: var(--odstep-m); text-align: center; }
-.wstep + .oferta { padding-top: 0; }
-.wstep__tytul { font-size: var(--fs-tytul); font-weight: 700; line-height: var(--lh-tytul); letter-spacing: -.015em; }
-.wstep__tytul + .lead { max-width: 36em; margin: 20px auto 0; color: var(--t-tekst-2); }
+.wstep h2.lead { font-size: var(--fs-tytul); font-weight: 700; line-height: var(--lh-tytul); letter-spacing: -.015em; }
+.wstep .lead + .lead { max-width: 36em; margin: 20px auto 0; color: var(--t-tekst-2); }
 .wstep__tresc { max-width: calc(var(--szer-leadu) + 2 * var(--gutter)); }
 .wstep .przyciski { margin-top: var(--odstep-s); }
 
@@ -388,37 +383,6 @@ h1 em, h2 em, h3 em, .stopka__claim em { font-family: var(--kursywa); font-style
   .karta:hover .karta__wiecej { opacity: 1; visibility: visible; transform: none; transition: opacity var(--ruch), transform var(--ruch); }
   .karta__ikona:hover { background: var(--krem); color: var(--espresso); }
 }
-
-/* oferta w naprzemiennych blokach (brief NONAME V2): zdjęcia w różnych proporcjach, tekst obok, co drugi blok odwrócony.
-   Zdjęcie poziome dostaje szerszą kolumnę, pionowe i kwadratowe węższą (asymetria siatki). */
-.oferta { padding-block: var(--odstep-m); }
-.oferta__tytul { margin-bottom: var(--odstep-m); }
-.bloki { display: grid; gap: var(--odstep-m); }
-.blok { display: grid; gap: 24px; align-items: center; }
-.blok__zdjecie { width: 100%; object-fit: cover; border-radius: var(--promien-karta); }
-.blok--poziom .blok__zdjecie { aspect-ratio: 3 / 2; }
-.blok--pion .blok__zdjecie { aspect-ratio: 4 / 5; }
-.blok--kwadrat .blok__zdjecie { aspect-ratio: 1; }
-.blok__tresc { display: grid; justify-items: start; gap: 16px; max-width: 30em; }
-.blok__tytul { font-size: var(--fs-karta); font-weight: 700; line-height: 1.2; }
-.blok__tresc > p:not(.przyciski) { color: var(--t-tekst-2); }
-.blok__tresc .przyciski { margin-top: 8px; }
-@media (min-width: 768px) {
-  .blok { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(32px, 5.5vw, 96px); }
-  .blok--pion, .blok--kwadrat { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .blok:nth-child(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  .blok--pion:nth-child(even), .blok--kwadrat:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
-  .blok:nth-child(even) .blok__zdjecie { order: 2; }
-  .blok:nth-child(even) .blok__tresc { justify-self: end; }
-}
-
-/* „Więcej niż karnet”: sekcja w głębokiej oliwce, tytuł po lewej, treść i przyciski po prawej */
-.czlonkostwo-skrot { padding-block: var(--odstep-m); }
-.czlonkostwo-skrot__siatka { display: grid; gap: 24px; }
-.czlonkostwo-skrot__tresc { display: grid; justify-items: start; gap: 16px; max-width: 40em; }
-.czlonkostwo-skrot__tresc > p:not(.lead):not(.przyciski) { color: var(--t-tekst-2); }
-.czlonkostwo-skrot__tresc .przyciski { margin-top: 8px; }
-@media (min-width: 1024px) { .czlonkostwo-skrot__siatka { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; } }
 
 /* trening: na telefonie zdjęcie na całą szerokość z tekstem na dole; od 1024 px układ redakcyjny
    (wzorzec: „Club Facilities”): kolumna tekstu i zdjęcie na pełną wysokość sekcji, czysta krawędź bez rozmycia */
@@ -632,7 +596,7 @@ details[open]::details-content { block-size: auto; }
 .stopka { padding-block: var(--odstep-m) 32px; background: var(--oliwka-gleboka); }
 .stopka__akcje a, .stopka__grupa a, .stopka__prawne a { text-decoration: none; }
 
-.stopka__akcje { padding-top: 0; }
+.stopka__akcje { border-top: 1px solid var(--t-linia); padding-top: var(--odstep-s); }
 .stopka__akcje ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--t-linia); border-left: 1px solid var(--t-linia); }
 .stopka__akcje li { border-right: 1px solid var(--t-linia); border-bottom: 1px solid var(--t-linia); }
 .stopka__akcje a { position: relative; display: grid; align-content: space-between; gap: 4px; min-height: 96px; height: 100%; padding: 18px 16px; transition: background-color var(--ruch), color var(--ruch); }
