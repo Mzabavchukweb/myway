@@ -1,5 +1,5 @@
 // Strona MyWay (wszystkie strony): nagłówek po przewinięciu, menu (szuflada na telefonie, podmenu na komputerze),
-// karty z opisem, strzałki karuzel, jednorazowe zaproszenie dla nowych osób, wideo na stronie głównej
+// karty z opisem, strzałki karuzel, jednorazowe zaproszenie dla nowych osób
 // i formularz kontaktowy makiety.
 'use strict';
 
@@ -168,42 +168,6 @@ tablet.addEventListener('change', ustawStopke);
 ustawStopke();
 // Od 768 px grupa nie może się zwinąć także z klawiatury (Enter, spacja na <summary>).
 grupyStopki.forEach(g => g.addEventListener('toggle', () => { if (tablet.matches && !g.open) g.open = true; }));
-
-// Hero strony głównej: ładujemy i odtwarzamy tylko filmy widoczne w danym układzie (trzy kolumny albo montaż
-// na telefon). Filmy ruszają dopiero po wczytaniu strony, żeby nie zabierać łącza plakatom, fontom i zdjęciom.
-// Przy „ogranicz ruch”, oszczędzaniu danych i łączu 2G/3G zostają plakaty; pauza zatrzymuje ruch w każdej chwili.
-const heroWideo = document.querySelector('[data-hero-wideo]');
-if (heroWideo) {
-  const heroPauza = document.querySelector('[data-hero-pauza]');
-  const filmy = [...heroWideo.querySelectorAll('video')];
-  const lacze = navigator.connection;
-  const oszczedzajDane = Boolean(lacze && (lacze.saveData || /2g|3g/.test(lacze.effectiveType || '')));
-  let wideoZatrzymane = bezRuchu.matches || oszczedzajDane;
-
-  const ustawWideo = () => {
-    const widoczne = filmy.filter(f => getComputedStyle(f).display !== 'none');
-    filmy.forEach(f => { if (!widoczne.includes(f) || wideoZatrzymane) f.pause(); });
-    if (wideoZatrzymane) return;
-    widoczne.forEach(f => {
-      if (!f.src) f.src = f.dataset.src;
-      f.play().catch(() => {});   // przeglądarka może zablokować autoodtwarzanie: zostaje plakat
-    });
-  };
-
-  const ustawPauze = zatrzymane => {
-    wideoZatrzymane = zatrzymane;
-    heroPauza.setAttribute('aria-pressed', String(zatrzymane));
-    heroPauza.setAttribute('aria-label', zatrzymane ? 'Odtwórz wideo' : 'Zatrzymaj wideo');
-    ustawWideo();
-  };
-
-  heroPauza.addEventListener('click', () => ustawPauze(!wideoZatrzymane));
-  bezRuchu.addEventListener('change', e => ustawPauze(e.matches));
-  matchMedia('(min-width: 768px) and (min-aspect-ratio: 3 / 4)').addEventListener('change', ustawWideo);
-  const uruchom = () => ustawPauze(wideoZatrzymane);
-  if (document.readyState === 'complete') uruchom();
-  else addEventListener('load', uruchom, { once: true });
-}
 
 // Formularz kontaktowy w makiecie niczego nie wysyła: po sprawdzeniu pól pokazuje komunikat w regionie aria-live.
 // Po wdrożeniu atrybut data-makieta znika, a formularz trafia do obsługi na serwerze (action, method="post").
