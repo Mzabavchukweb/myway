@@ -112,7 +112,7 @@ document.querySelectorAll('[data-karta-przelacz]').forEach(b => b.addEventListen
   b.setAttribute('aria-expanded', String(otworz));
 }));
 
-// Pasek (wzór: equinox.com): karuzela sama powoli jedzie w lewo, w pętli. Karty są powielone raz (kopie ukryte przed czytnikami
+// Pasek: karuzela sama powoli jedzie w lewo, w pętli. Karty są powielone raz (kopie ukryte przed czytnikami
 // i klawiaturą), więc po przejechaniu jednego kompletu pozycja wraca o jego szerokość bez widocznego skoku (pętla zaczyna się
 // za lewym marginesem toru, bo dopiero od tego miejsca widok powtarza się co komplet). Pasek staje pod kursorem,
 // przy fokusie z klawiatury, dotyku, otwartej karcie, poza ekranem i w ukrytej karcie przeglądarki. Zwraca funkcję dla strzałek.
