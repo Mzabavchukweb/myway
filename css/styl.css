@@ -507,7 +507,11 @@ details[open]::details-content { block-size: auto; }
 @media (min-width: 1024px) {
   .strefy__siatka { position: relative; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; column-gap: var(--strefy-przerwa); min-height: min(80vh, 46vw); }
   .strefy__tytul, .strefy__lista { grid-column: 1; }
-  .strefa__zdjecie { position: absolute; top: 0; right: var(--gutter); width: calc((100% - 2 * var(--gutter) - var(--strefy-przerwa)) / 2); height: 100%; aspect-ratio: auto; margin: 0; }
+  .strefa__zdjecie { position: absolute; top: 0; right: var(--gutter); width: calc((100% - 2 * var(--gutter) - var(--strefy-przerwa)) / 2); height: 100%; aspect-ratio: auto; margin: 0; transition: opacity var(--ruch); }
+  /* przy zmianie pozycji zdjęcia się przenikają: nowe wjeżdża na wierzch, stare gaśnie razem ze zwijaniem tekstu */
+  .strefa:not([open]) .strefa__zdjecie { opacity: 0; }
+  .strefa[open] .strefa__zdjecie { z-index: 1; }
+  @starting-style { .strefa[open] .strefa__zdjecie { opacity: 0; } }
 }
 
 /* pytania i odpowiedzi (wzorzec: „Membership FAQ’s”): tytuł po lewej, harmonijka po prawej */

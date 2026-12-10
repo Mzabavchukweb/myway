@@ -252,6 +252,28 @@ ustawStopke();
 // Od 768 px grupa nie może się zwinąć także z klawiatury (Enter, spacja na <summary>).
 grupyStopki.forEach(g => g.addEventListener('toggle', () => { if (tablet.matches && !g.open) g.open = true; }));
 
+// Strefy (harmonijka ze zdjęciem): zdjęcia wszystkich pozycji wczytują się, zanim sekcja wejdzie na ekran (zamknięta pozycja
+// z loading="lazy" ładowałaby zdjęcie dopiero po kliknięciu), a kliknięty nagłówek zostaje pod kursorem i palcem:
+// gdy pozycja nad nim się zwija, strona przewija się o tyle samo, zamiast przesuwać nagłówek w górę.
+document.querySelectorAll('.strefy').forEach(sekcja => {
+  new IntersectionObserver((wpisy, obserwator) => {
+    if (!wpisy[0].isIntersecting) return;
+    sekcja.querySelectorAll('img[loading="lazy"]').forEach(zdjecie => { zdjecie.loading = 'eager'; });
+    obserwator.disconnect();
+  }, { rootMargin: '600px 0px' }).observe(sekcja);
+  sekcja.querySelectorAll('.strefa > summary').forEach(pozycja => pozycja.addEventListener('click', () => {
+    if (pozycja.parentElement.open) return;
+    const start = pozycja.getBoundingClientRect().top;
+    const koniec = performance.now() + 900;   // dłużej niż zwijanie (--ruch-czas)
+    const trzymaj = () => {
+      const przesuniecie = pozycja.getBoundingClientRect().top - start;
+      if (Math.abs(przesuniecie) >= 1) window.scrollBy({ top: przesuniecie, behavior: 'instant' });
+      if (performance.now() < koniec) requestAnimationFrame(trzymaj);
+    };
+    requestAnimationFrame(trzymaj);
+  }));
+});
+
 // Formularz kontaktowy w makiecie niczego nie wysyła: po sprawdzeniu pól pokazuje komunikat w regionie aria-live.
 // Po wdrożeniu atrybut data-makieta znika, a formularz trafia do obsługi na serwerze (action, method="post").
 const formularz = document.querySelector('[data-formularz][data-makieta]');
