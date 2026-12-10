@@ -284,6 +284,14 @@ document.querySelectorAll('.strefy').forEach(sekcja => {
   }));
 });
 
+// Mapa Google włącza się dopiero po kliknięciu: wcześniej strona nie łączy się z Google. Bez JS przycisk otwiera mapę w Google.
+document.querySelectorAll('[data-mapa]').forEach(mapa => mapa.querySelector('[data-mapa-pokaz]').addEventListener('click', e => {
+  e.preventDefault();
+  const ramka = Object.assign(document.createElement('iframe'), { src: mapa.dataset.mapa, title: mapa.dataset.mapaTytul, allowFullscreen: true });
+  mapa.replaceChildren(ramka);
+  ramka.focus();
+}));
+
 // Formularz kontaktowy w makiecie niczego nie wysyła: po sprawdzeniu pól pokazuje komunikat w regionie aria-live.
 // Po wdrożeniu atrybut data-makieta znika, a formularz trafia do obsługi na serwerze (action, method="post").
 const formularz = document.querySelector('[data-formularz][data-makieta]');
