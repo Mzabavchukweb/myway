@@ -417,6 +417,10 @@ h1 em, h2 em, h3 em, .stopka__claim em { font-family: var(--kursywa); font-style
 .trening__lead { max-width: 30em; margin-top: 20px; font-size: var(--fs-lead); line-height: 1.4; }
 .trening__tresc .przyciski { margin-top: 32px; }
 .trening__tekst { max-width: 34em; margin-top: 16px; color: var(--t-tekst-2); }
+/* sekcja treningu na stronie głównej: tytuł w rozmiarze tytułów sekcji, łamany w dwa równe wiersze, spokojniejszy lead */
+.trening:not(.trening--stos) .trening__tytul { font-size: var(--fs-tytul); line-height: 1.08; text-wrap: balance; }
+.trening:not(.trening--stos) .trening__lead { max-width: 27em; margin-top: 24px; font-size: 1.125rem; line-height: 1.6; color: var(--t-tekst-2); }
+.trening:not(.trening--stos) .przyciski { margin-top: 36px; }
 /* sekcja zdjęciowa podstron: na telefonie i tablecie tekst, pod nim całe zdjęcie (bez tekstu na zdjęciu) */
 @media (max-width: 1023px) {
   .trening--stos { display: block; min-height: 0; }
