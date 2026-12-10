@@ -23,7 +23,7 @@
 <link rel="preload" href="../fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/lato-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/noto-serif-display-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/styl.css?v=3a5143e0">
+<link rel="stylesheet" href="../css/styl.css?v=0fdd9d6c">
 <script src="../js/strona.js?v=665f335a" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["HealthClub", "ExerciseGym"], "@id": "https://mywayfitness.pl/#klub", "name": "MyWay Fitness", "legalName": "MYWAY sp. z o.o.", "taxID": "8513263051", "url": "https://mywayfitness.pl/", "image": "https://mywayfitness.pl/img/og-index.jpg", "telephone": "+48513590488", "email": "kontakt@mywayfitness.pl", "priceRange": "karnety od 179 zł", "address": {"@type": "PostalAddress", "streetAddress": "Sarnia 8", "postalCode": "71-777", "addressLocality": "Szczecin", "addressCountry": "PL"}, "geo": {"@type": "GeoCoordinates", "latitude": 53.46937, "longitude": 14.5446}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Myway+Fitness+ul.+Sarnia+8+71-777+Szczecin", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "06:00", "closes": "23:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "08:00", "closes": "18:00"}], "sameAs": ["https://www.instagram.com/mywayfitness.szczecin/", "https://www.facebook.com/profile.php?id=100063970067813", "https://www.youtube.com/channel/UCWiUShpWaqfhhGyXd7vyCig"]}, {"@type": "WebSite", "@id": "https://mywayfitness.pl/#witryna", "url": "https://mywayfitness.pl/", "name": "MyWay Fitness", "inLanguage": "pl-PL", "publisher": {"@id": "https://mywayfitness.pl/#klub"}}, {"@type": "ContactPage", "@id": "https://mywayfitness.pl/kontakt/", "url": "https://mywayfitness.pl/kontakt/", "name": "Kontakt i dojazd: MyWay Fitness, Sarnia 8 Szczecin", "inLanguage": "pl-PL", "isPartOf": {"@id": "https://mywayfitness.pl/#witryna"}, "about": {"@id": "https://mywayfitness.pl/#klub"}, "primaryImageOfPage": "https://mywayfitness.pl/img/og-kontakt.jpg"}]}</script></head>
 <body>
@@ -155,8 +155,8 @@
       </div>
       <form class="formularz__pola" action="../kontakt/" method="post" data-formularz data-makieta>
         <div class="pole">
-          <label for="pole-imie">Imię i&nbsp;nazwisko</label>
-          <input id="pole-imie" name="imie" type="text" autocomplete="name" required>
+          <label for="pole-imie">Imię</label>
+          <input id="pole-imie" name="imie" type="text" autocomplete="given-name" required>
         </div>
         <div class="pole">
           <label for="pole-telefon">Telefon (opcjonalnie)</label>
@@ -170,7 +170,7 @@
           <label for="pole-wiadomosc">Wiadomość</label>
           <textarea id="pole-wiadomosc" name="wiadomosc" rows="5" required></textarea>
         </div>
-        <label class="zgoda"><input name="zgoda" type="checkbox" required> Zgadzam się na przetwarzanie moich danych przez MYWAY sp. z&nbsp;o.o. (MyWay Fitness) w&nbsp;celu odpowiedzi na wiadomość. <a href="https://mywayfitness.pl/wp-content/uploads/2021/09/Polityka-prywatnosci-Myway.pdf">Polityka prywatności</a></label>
+        <p class="formularz__informacja">Administratorem danych z&nbsp;formularza jest MYWAY sp. z&nbsp;o.o., ul. Sarnia 8, 71-777 Szczecin. Wykorzystamy je tylko do odpowiedzi na Twoją wiadomość. Więcej w <a href="https://mywayfitness.pl/wp-content/uploads/2021/09/Polityka-prywatnosci-Myway.pdf">polityce prywatności</a>.</p>
         <div class="formularz__wyslij">
           <button class="przycisk przycisk--ciemny" type="submit">Wyślij wiadomość</button>
           <p class="przypis">Makieta: formularz niczego nie wysyła. Po wdrożeniu wiadomość trafi na kontakt@mywayfitness.pl.</p>

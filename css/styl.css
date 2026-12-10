@@ -590,13 +590,12 @@ details[open]::details-content { block-size: auto; }
 /* linia pola co najmniej 3:1 do tła (WCAG 1.4.11) na ciemnym i kremowym */
 .pole input, .pole textarea { width: 100%; min-height: var(--cel-dotyku); padding: 8px 0; border: 0; border-bottom: 1px solid color-mix(in srgb, currentColor 65%, transparent); border-radius: 0; background: none; color: inherit; font: inherit; }
 .pole textarea { min-height: 132px; resize: vertical; }
-.zgoda { display: flex; align-items: flex-start; gap: 12px; min-height: var(--cel-dotyku); font-size: var(--fs-maly); }
-.zgoda input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--zielen); }
+.formularz__informacja { max-width: 65ch; font-size: var(--fs-maly); color: var(--t-tekst-2); }
 .formularz__wyslij { display: grid; justify-items: start; gap: 16px; }
 .formularz__status:not(:empty) { padding: 16px 20px; border-radius: var(--promien-karta); background: var(--zielen-gleboka); color: var(--krem); }
 @media (min-width: 768px) {
   .formularz__pola { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pole--szerokie, .zgoda, .formularz__wyslij { grid-column: 1 / -1; }
+  .pole--szerokie, .formularz__informacja, .formularz__wyslij { grid-column: 1 / -1; }
 }
 @media (min-width: 1024px) { .formularz__siatka { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); align-items: start; } }
 
