@@ -10,7 +10,7 @@ const PASEK_PX_NA_S = 40;          // tempo paska zajęć
 const PASEK_PRZERWA_MS = 3000;     // po dotyku albo strzałce pasek rusza dopiero po chwili
 // bloki, które wsuwają się przy przewijaniu (css: [data-pokaz])
 const POKAZ = '.wstep__tresc, .wprowadzenie, .karuzela, .trening__tresc, .klub__pasek, .klub__panel, .opowiesc__tresc, .opowiesc__zdjecie, '
-  + '.strefy__tytul, .strefy__lista, .faq__siatka > *, .kolumny .tytul, .kolumny__lead, .kolumny__pozycja, .cena, .cenniki > *, .opinia, '
+  + '.strefy__siatka, .faq__siatka > *, .kolumny .tytul, .kolumny__lead, .kolumny__pozycja, .cena, .cenniki > *, .opinia, '
   + '.formularz__siatka > *, .baner__ramka, .wizyta__kontakt, .wizyta__mapa, .stopka__marka';
 const komputer = matchMedia('(min-width: 1024px)');
 const bezRuchu = matchMedia('(prefers-reduced-motion: reduce)');
@@ -252,25 +252,35 @@ ustawStopke();
 // Od 768 px grupa nie może się zwinąć także z klawiatury (Enter, spacja na <summary>).
 grupyStopki.forEach(g => g.addEventListener('toggle', () => { if (tablet.matches && !g.open) g.open = true; }));
 
-// Strefy (harmonijka ze zdjęciem): zdjęcia wszystkich pozycji wczytują się, zanim sekcja wejdzie na ekran (zamknięta pozycja
-// z loading="lazy" ładowałaby zdjęcie dopiero po kliknięciu), a kliknięty nagłówek zostaje pod kursorem i palcem:
-// gdy pozycja nad nim się zwija, strona przewija się o tyle samo, zamiast przesuwać nagłówek w górę.
+// Strefy: harmonijka z jednym stałym miejscem na zdjęcie (css/styl.css → strefy).
 document.querySelectorAll('.strefy').forEach(sekcja => {
+  const lista = sekcja.querySelector('.strefy__lista');
+  // zdjęcia zamkniętych pozycji (loading="lazy") przeglądarka pobrałaby dopiero po kliknięciu, więc pobierają się,
+  // zanim sekcja wejdzie na ekran
   new IntersectionObserver((wpisy, obserwator) => {
     if (!wpisy[0].isIntersecting) return;
     sekcja.querySelectorAll('img[loading="lazy"]').forEach(zdjecie => { zdjecie.loading = 'eager'; });
     obserwator.disconnect();
   }, { rootMargin: '600px 0px' }).observe(sekcja);
+  // każdy opis dostaje wysokość najdłuższego: jedna pozycja zwija się o tyle, o ile druga się rozwija
+  const wyrownaj = () => {
+    const miarka = document.createElement('div');
+    miarka.className = 'strefy__miarka';
+    miarka.append(...[...sekcja.querySelectorAll('.strefa > .rozwin__tresc')].map(opis => opis.cloneNode(true)));
+    lista.append(miarka);
+    sekcja.style.setProperty('--strefa-wys', `${miarka.scrollHeight}px`);
+    miarka.remove();
+  };
+  new ResizeObserver(wyrownaj).observe(lista);
+  document.fonts.ready.then(wyrownaj);
+  // pozycja pod otwartą przesuwa się w górę o wysokość opisu; gdyby miała wjechać pod nagłówek strony,
+  // strona przewija się razem z nią
   sekcja.querySelectorAll('.strefa > summary').forEach(pozycja => pozycja.addEventListener('click', () => {
-    if (pozycja.parentElement.open) return;
-    const start = pozycja.getBoundingClientRect().top;
-    const koniec = performance.now() + 900;   // dłużej niż zwijanie (--ruch-czas)
-    const trzymaj = () => {
-      const przesuniecie = pozycja.getBoundingClientRect().top - start;
-      if (Math.abs(przesuniecie) >= 1) window.scrollBy({ top: przesuniecie, behavior: 'instant' });
-      if (performance.now() < koniec) requestAnimationFrame(trzymaj);
-    };
-    requestAnimationFrame(trzymaj);
+    const otwarta = sekcja.querySelector('.strefa[open]');
+    if (!otwarta || !(otwarta.compareDocumentPosition(pozycja.parentElement) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
+    const granica = naglowek.getBoundingClientRect().bottom + 16;
+    const cel = pozycja.getBoundingClientRect().top - parseFloat(sekcja.style.getPropertyValue('--strefa-wys'));
+    if (cel < granica) window.scrollBy({ top: cel - granica, behavior: bezRuchu.matches ? 'instant' : 'smooth' });
   }));
 });
 

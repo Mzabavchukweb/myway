@@ -475,9 +475,12 @@ h1 em, h2 em, h3 em, .stopka__claim em { font-family: var(--kursywa); font-style
 .opowiesc__tresc { display: grid; justify-items: start; gap: 20px; }
 .opowiesc__tresc p { max-width: 34em; color: var(--t-tekst-2); }
 .opowiesc__zdjecie { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; border-radius: var(--promien-karta); }
-/* cytat w opowieści (O klubie: słowa właścicieli) */
-.cytat { max-width: 34em; margin: 0; padding-left: 18px; border-left: 2px solid var(--zielen); }
-.cytat p { font-size: var(--fs-lead); line-height: 1.45; color: var(--t-tekst); }
+/* cytat w opowieści (O klubie: słowa właścicielki): wypowiedź większym pismem, pod nią krótka kreska i podpis */
+.cytat { display: grid; gap: 20px; margin: 0; }
+.cytat blockquote { margin: 0; }
+.cytat p { max-width: 26em; font-size: var(--fs-lead); line-height: 1.45; color: var(--t-tekst); }
+.cytat figcaption { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.cytat figcaption::before { content: ""; width: 32px; height: 1px; background: currentColor; }
 .stopka__prawa a { color: inherit; }
 @media (min-width: 768px) {
   .opowiesc__siatka { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(32px, 6vw, 112px); }
@@ -499,19 +502,26 @@ details::details-content { block-size: 0; overflow-y: clip; transition: block-si
 details[open]::details-content { block-size: auto; }
 .rozwin__tresc { display: grid; justify-items: start; gap: 12px; max-width: 40em; padding-bottom: 24px; color: var(--t-tekst-2); }
 
-/* strefy (wzorzec: „Club Facilities”): na komputerze zdjęcie otwartej pozycji stoi w prawej kolumnie */
+/* strefy (wzorzec: „Club Facilities”): lista pozycji i jedno stałe miejsce na zdjęcie otwartej pozycji
+   (telefon: nad listą, komputer: prawa kolumna). Zdjęcia przenikają się w tym samym miejscu, a opisy mają wysokość
+   najdłuższego (--strefa-wys z js/strona.js), więc przy zmianie pozycji sekcja i wszystko pod nią stoi w miejscu. */
 .strefy { --strefy-przerwa: clamp(32px, 4vw, 72px); padding-block: var(--odstep-m); }
 .strefy__siatka { display: grid; gap: var(--odstep-s); }
-.strefy__lista, .faq__lista { border-top: 1px solid var(--t-linia); }
-.strefa__zdjecie { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 20%; border-radius: var(--promien-karta); margin-bottom: 24px; }
+.strefy__lista { position: relative; padding-top: calc(75% + 24px); }
+.strefa:first-child, .faq__lista { border-top: 1px solid var(--t-linia); }
+.strefa[open]::details-content { block-size: var(--strefa-wys, auto); }
+.strefa__zdjecie { position: absolute; top: 0; left: 0; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 20%; border-radius: var(--promien-karta); }
+/* nowe zdjęcie wchodzi na wierzch poprzedniego, a poprzednie znika dopiero pod nim: w przejściu nie prześwituje tło */
+.strefa[open] .strefa__zdjecie { z-index: 1; transition: opacity var(--ruch); }
+.strefa:not([open]) .strefa__zdjecie { opacity: 0; transition: opacity 0s var(--ruch-czas); }
+@starting-style { .strefa[open] .strefa__zdjecie { opacity: 0; } }
+.strefy__miarka { display: grid; height: 0; overflow: hidden; visibility: hidden; }
+.strefy__miarka > * { grid-area: 1 / 1; }
 @media (min-width: 1024px) {
   .strefy__siatka { position: relative; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; column-gap: var(--strefy-przerwa); min-height: min(80vh, 46vw); }
   .strefy__tytul, .strefy__lista { grid-column: 1; }
-  .strefa__zdjecie { position: absolute; top: 0; right: var(--gutter); width: calc((100% - 2 * var(--gutter) - var(--strefy-przerwa)) / 2); height: 100%; aspect-ratio: auto; margin: 0; transition: opacity var(--ruch); }
-  /* przy zmianie pozycji zdjęcia się przenikają: nowe wjeżdża na wierzch, stare gaśnie razem ze zwijaniem tekstu */
-  .strefa:not([open]) .strefa__zdjecie { opacity: 0; }
-  .strefa[open] .strefa__zdjecie { z-index: 1; }
-  @starting-style { .strefa[open] .strefa__zdjecie { opacity: 0; } }
+  .strefy__lista { position: static; padding-top: 0; }
+  .strefa__zdjecie { left: auto; right: var(--gutter); width: calc((100% - 2 * var(--gutter) - var(--strefy-przerwa)) / 2); height: 100%; aspect-ratio: auto; }
 }
 
 /* pytania i odpowiedzi (wzorzec: „Membership FAQ’s”): tytuł po lewej, harmonijka po prawej */
