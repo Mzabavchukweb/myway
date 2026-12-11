@@ -1,6 +1,6 @@
 // Strona MyWay (wszystkie strony): nagłówek po przewinięciu, menu (szuflada na telefonie, podmenu na komputerze),
 // karty z opisem, strzałki karuzel, pasek zajęć, który sam jedzie, pojawianie się bloków przy przewijaniu,
-// jednorazowe zaproszenie dla nowych osób
+// jednorazowe zaproszenie dla nowych osób (nie razem z banerem cookies z js/zgody.js)
 // i formularz kontaktowy makiety.
 'use strict';
 
@@ -20,8 +20,9 @@ const nawigacja = document.querySelector('[data-nawigacja]');
 const przelacznikMenu = document.querySelector('[data-menu-przelacz]');
 const zaslona = document.querySelector('[data-zaslona]');
 const zaproszenie = document.querySelector('[data-zaproszenie]');
+const banerZgod = document.querySelector('[data-zgody]');
 const podmenuPrzyciski = [...document.querySelectorAll('[data-podmenu]')];
-const pozaSzuflada = [document.querySelector('main'), document.querySelector('footer'), zaproszenie];
+const pozaSzuflada = [document.querySelector('main'), document.querySelector('footer'), zaproszenie, banerZgod];
 
 // Nagłówek: tło pojawia się, gdy strona zjedzie z samej góry.
 const straznik = document.createElement('div');
@@ -43,19 +44,26 @@ function ustawZaslone() {
   naglowek.toggleAttribute('data-menu-otwarte', otwarte);
 }
 
+// Na telefonie „Menu” w nagłówku otwiera i zamyka szufladę; widoczny napis jest też nazwą przycisku (Menu ↔ Zamknij).
+const tekstMenu = przelacznikMenu.textContent;
+
 function otworzSzuflade() {
   nawigacja.setAttribute('data-otwarta', '');
   przelacznikMenu.setAttribute('aria-expanded', 'true');
+  przelacznikMenu.textContent = przelacznikMenu.dataset.tekstZamknij;
+  // grupa z bieżącą podstroną jest od razu rozwinięta
+  nawigacja.querySelector('.podmenu [aria-current="page"]')?.closest('.podmenu').previousElementSibling.setAttribute('aria-expanded', 'true');
   document.documentElement.setAttribute('data-zablokowane', '');
   pozaSzuflada.forEach(el => { el.inert = true; });
   ustawZaslone();
-  nawigacja.querySelector('a, button:not([data-menu-zamknij])').focus();
+  nawigacja.querySelector('a, button').focus();
 }
 
 function zamknijSzuflade({ wrocFokus = true } = {}) {
   if (!szufladaOtwarta()) return;
   nawigacja.removeAttribute('data-otwarta');
   przelacznikMenu.setAttribute('aria-expanded', 'false');
+  przelacznikMenu.textContent = tekstMenu;
   document.documentElement.removeAttribute('data-zablokowane');
   pozaSzuflada.forEach(el => { el.inert = false; });
   zamknijPodmenu();
@@ -63,8 +71,9 @@ function zamknijSzuflade({ wrocFokus = true } = {}) {
   if (wrocFokus) przelacznikMenu.focus();
 }
 
-przelacznikMenu.addEventListener('click', otworzSzuflade);
-document.querySelector('[data-menu-zamknij]').addEventListener('click', () => zamknijSzuflade());
+przelacznikMenu.addEventListener('click', () => (szufladaOtwarta() ? zamknijSzuflade() : otworzSzuflade()));
+// kolejność wejścia pozycji szuflady (css: --i)
+nawigacja.querySelectorAll('.nawigacja__lista > li, .nawigacja__dol').forEach((el, i) => el.style.setProperty('--i', i));
 
 podmenuPrzyciski.forEach(b => b.addEventListener('click', () => {
   const otworz = b.getAttribute('aria-expanded') !== 'true';
@@ -81,10 +90,10 @@ zaslona.addEventListener('click', () => {
   otwarty?.focus();
 });
 
-// Fokus nie wychodzi z otwartej szuflady (reszta strony ma też atrybut inert).
-nawigacja.addEventListener('keydown', e => {
+// Fokus nie wychodzi z nagłówka z otwartą szufladą: „Zamknij”, logo i odnośniki szuflady (reszta strony ma atrybut inert).
+naglowek.addEventListener('keydown', e => {
   if (e.key !== 'Tab' || !szufladaOtwarta()) return;
-  const ogniwa = [...nawigacja.querySelectorAll('a, button')].filter(el => el.offsetParent);
+  const ogniwa = [...naglowek.querySelectorAll('a, button')].filter(el => el.offsetParent && getComputedStyle(el).visibility !== 'hidden');
   const [pierwszy, ostatni] = [ogniwa[0], ogniwa.at(-1)];
   if (e.shiftKey && document.activeElement === pierwszy) { e.preventDefault(); ostatni.focus(); }
   else if (!e.shiftKey && document.activeElement === ostatni) { e.preventDefault(); pierwszy.focus(); }
@@ -207,7 +216,8 @@ if (!bezRuchu.matches) {
   });
 }
 
-// Zaproszenie dla nowych osób: raz na wizytę, po czasie, po przewinięciu za zdjęcie główne i nie przy otwartym menu.
+// Zaproszenie dla nowych osób: raz na wizytę, po czasie, po przewinięciu za zdjęcie główne, nie przy otwartym menu
+// i nie razem z banerem cookies (oba stoją na dole ekranu).
 const sesja = {
   czy: klucz => { try { return sessionStorage.getItem(klucz) === '1'; } catch { return false; } },
   zapisz: klucz => { try { sessionStorage.setItem(klucz, '1'); } catch { /* tryb prywatny: zaproszenie wróci przy kolejnym wejściu */ } },
@@ -219,7 +229,7 @@ function zamknijZaproszenie() {
 }
 
 function moznaPokazacZaproszenie() {
-  return !sesja.czy(ZAPROSZENIE_KLUCZ) && !szufladaOtwarta() && scrollY > innerHeight;
+  return !sesja.czy(ZAPROSZENIE_KLUCZ) && !szufladaOtwarta() && banerZgod.hidden && scrollY > innerHeight;
 }
 
 if (!sesja.czy(ZAPROSZENIE_KLUCZ)) {
@@ -235,7 +245,7 @@ if (!sesja.czy(ZAPROSZENIE_KLUCZ)) {
 zaproszenie.querySelector('[data-zaproszenie-zamknij]').addEventListener('click', zamknijZaproszenie);
 
 document.addEventListener('keydown', e => {
-  if (e.key !== 'Escape') return;
+  if (e.key !== 'Escape' || document.querySelector('dialog[open]')) return;   // Escape w oknie zamyka tylko okno
   const otwarty = otwartePodmenu();
   if (szufladaOtwarta()) zamknijSzuflade();
   else if (otwarty) { zamknijPodmenu(); ustawZaslone(); otwarty.focus(); }
@@ -283,14 +293,6 @@ document.querySelectorAll('.strefy').forEach(sekcja => {
     if (cel < granica) window.scrollBy({ top: cel - granica, behavior: bezRuchu.matches ? 'instant' : 'smooth' });
   }));
 });
-
-// Mapa Google włącza się dopiero po kliknięciu: wcześniej strona nie łączy się z Google. Bez JS przycisk otwiera mapę w Google.
-document.querySelectorAll('[data-mapa]').forEach(mapa => mapa.querySelector('[data-mapa-pokaz]').addEventListener('click', e => {
-  e.preventDefault();
-  const ramka = Object.assign(document.createElement('iframe'), { src: mapa.dataset.mapa, title: mapa.dataset.mapaTytul, allowFullscreen: true });
-  mapa.replaceChildren(ramka);
-  ramka.focus();
-}));
 
 // Formularz kontaktowy w makiecie niczego nie wysyła: po sprawdzeniu pól pokazuje komunikat w regionie aria-live.
 // Po wdrożeniu atrybut data-makieta znika, a formularz trafia do obsługi na serwerze (action, method="post").
