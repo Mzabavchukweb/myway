@@ -667,7 +667,7 @@ details[open]::details-content { block-size: auto; }
 .wizyta__dane dt { margin-bottom: 6px; color: var(--t-tekst-2); }
 .wizyta__dane dd, .klub__info dd { text-wrap: balance; }
 .wizyta__dane dd { font-size: var(--fs-tekst); overflow-wrap: anywhere; }
-.wizyta__dane > div:has(a[href^="mailto:"]) { grid-column: 1 / -1; }   /* adres e-mail w całości, bez łamania w środku */
+.wizyta__dane > div:has(a[href^="mailto:"]), .wizyta__dojazd { grid-column: 1 / -1; }   /* adres e-mail w całości, bez łamania w środku */
 .wizyta__dane a { display: inline-block; padding-block: var(--odnosnik-pion); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 /* mapa Google z pinezką klubu, w oryginalnych kolorach (czytelne ulice i znacznik) */
 /* mapa Google włącza się po kliknięciu (js/strona.js): do tego czasu strona nie łączy się z Google i nie zapisuje jego cookies */
