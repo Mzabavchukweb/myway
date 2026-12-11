@@ -602,6 +602,19 @@ details[open]::details-content { block-size: auto; }
 .ceny > div { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--t-linia); }
 .ceny dd { font-size: 1.125rem; font-weight: 700; white-space: nowrap; }
 
+/* dokument: długi tekst prawny (polityka prywatności) w jednej kolumnie do czytania */
+.dokument { padding-block: var(--odstep-m); }
+.dokument__tresc > * { max-width: 48rem; }
+.dokument__tresc > * + * { margin-top: 16px; }
+.dokument__tytul { font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 700; line-height: 1.25; }
+.dokument__tresc > .dokument__tytul:not(:first-child) { margin-top: var(--odstep-s); padding-top: var(--odstep-s); border-top: 1px solid var(--t-linia); }
+.dokument__podtytul { font-size: 1.25rem; font-weight: 700; line-height: 1.35; }
+.dokument__tresc > .dokument__podtytul { margin-top: 28px; }
+.dokument p, .dokument li { color: var(--t-tekst-2); }
+.dokument strong { color: var(--t-tekst); }
+.dokument ul { display: grid; gap: 8px; padding-left: 1.25em; list-style: disc; }
+.dokument a { text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
 /* kolumny: krótkie bloki z tytułem */
 .kolumny { padding-block: var(--odstep-m); }
 .kolumny__siatka { display: grid; gap: 28px; margin-top: var(--odstep-s); }

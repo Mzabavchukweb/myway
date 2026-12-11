@@ -1,7 +1,7 @@
 // Strona MyWay (wszystkie strony): nagłówek po przewinięciu, menu (szuflada na telefonie, podmenu na komputerze),
 // karty z opisem, strzałki karuzel, pasek zajęć, który sam jedzie, pojawianie się bloków przy przewijaniu,
 // jednorazowe zaproszenie dla nowych osób (nie razem z banerem cookies z js/zgody.js)
-// i formularz kontaktowy makiety.
+// i formularz kontaktowy (makieta na podglądzie, wysyłka do /formularz.php na domenie klubu).
 'use strict';
 
 const ZAPROSZENIE_PO_MS = 20000;   // panel pojawia się dopiero po chwili oglądania, nie od wejścia
@@ -294,11 +294,37 @@ document.querySelectorAll('.strefy').forEach(sekcja => {
   }));
 });
 
-// Formularz kontaktowy w makiecie niczego nie wysyła: po sprawdzeniu pól pokazuje komunikat w regionie aria-live.
-// Po wdrożeniu atrybut data-makieta znika, a formularz trafia do obsługi na serwerze (action, method="post").
-const formularz = document.querySelector('[data-formularz][data-makieta]');
-formularz?.addEventListener('submit', e => {
-  e.preventDefault();
-  formularz.querySelector('[data-formularz-status]').textContent =
-    'To makieta: wiadomość nie została wysłana. Zadzwoń albo napisz na adres e-mail obok formularza.';
-});
+// Formularz kontaktowy. Makieta (podgląd github.io, atrybut data-makieta) niczego nie wysyła, tylko pokazuje komunikat.
+// Na mywayfitness.pl wysyła do /formularz.php bez przeładowania; bez JS formularz idzie zwykłym POST-em,
+// a PHP wraca na /kontakt/?formularz=wyslany|blad, co tu zamieniamy na komunikat w regionie aria-live.
+const formularz = document.querySelector('[data-formularz]');
+const statusFormularza = formularz?.querySelector('[data-formularz-status]');
+const KOMUNIKAT_BLEDU = 'Nie udało się wysłać wiadomości. Zadzwoń do klubu albo napisz na adres e-mail obok formularza.';
+if (formularz?.hasAttribute('data-makieta')) {
+  formularz.addEventListener('submit', e => {
+    e.preventDefault();
+    statusFormularza.textContent = 'To makieta: wiadomość nie została wysłana. Zadzwoń albo napisz na adres e-mail obok formularza.';
+  });
+} else if (formularz) {
+  const wynik = new URLSearchParams(location.search).get('formularz');
+  if (wynik) {
+    statusFormularza.textContent = wynik === 'wyslany' ? 'Dziękujemy, wiadomość została wysłana. Odpowiemy na podany adres e-mail.' : KOMUNIKAT_BLEDU;
+    history.replaceState(null, '', location.pathname + location.hash);
+  }
+  formularz.addEventListener('submit', async e => {
+    e.preventDefault();
+    const przycisk = formularz.querySelector('[type="submit"]');
+    przycisk.disabled = true;
+    statusFormularza.textContent = 'Wysyłamy…';
+    try {
+      const odp = await fetch(formularz.action, { method: 'POST', body: new FormData(formularz), headers: { Accept: 'application/json' } });
+      const dane = await odp.json();
+      statusFormularza.textContent = dane.komunikat || KOMUNIKAT_BLEDU;
+      if (dane.ok) formularz.reset();
+    } catch {
+      statusFormularza.textContent = KOMUNIKAT_BLEDU;
+    } finally {
+      przycisk.disabled = false;
+    }
+  });
+}
